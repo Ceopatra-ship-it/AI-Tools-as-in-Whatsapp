@@ -446,62 +446,38 @@
 
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // --- 1. GEMINI API CONFIGURATION ---
-        const apiKey = ""; // Runtime environment injects API key automatically
-        const GEMINI_MODEL = "gemini-3-flash-preview";
-
+        // --- 1. SECURE GEMINI BACKEND CONNECTION ---
+        // The API key is stored on the hosting provider, never in this HTML file.
         async function callGeminiAPI(systemInstruction, conversationHistory, userMessage) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-
-            // Format conversation history for Gemini API
-            const contents = conversationHistory.map(msg => ({
-                role: msg.sender === 'user' ? 'user' : 'model',
-                parts: [{ text: msg.text }]
-            }));
-
-            // Append current user message
-            contents.push({
-                role: 'user',
-                parts: [{ text: userMessage }]
-            });
-
             const payload = {
-                contents: contents,
-                systemInstruction: {
-                    parts: [{
-                        text: `${systemInstruction}\n\nIMPORTANT FORMATTING RULES: You are chatting inside WhatsApp. Keep your replies natural, conversational, concise (usually 1-3 short paragraphs unless detailed steps are requested), and engaging like a real instant-messaging chat. You may use *bold* for emphasis and occasional relevant emojis, but avoid heavy markdown headers (#) or giant walls of text.`
-                    }]
-                }
+                systemInstruction,
+                conversationHistory: (conversationHistory || []).slice(-16).map(msg => ({
+                    sender: msg.sender === 'user' ? 'user' : 'bot',
+                    text: String(msg.text || '').slice(0, 8000)
+                })),
+                userMessage: String(userMessage || '').slice(0, 8000)
             };
 
-            // Exponential backoff retry logic
-            const delays = [1000, 2000, 4000];
-            for (let attempt = 0; attempt <= delays.length; attempt++) {
-                try {
-                    const response = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-
-                    const data = await response.json();
-                    const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (replyText) {
-                        return replyText.trim();
-                    }
-                    throw new Error("Empty response from Gemini");
-                } catch (err) {
-                    if (attempt < delays.length) {
-                        await new Promise(res => setTimeout(res, delays[attempt]));
-                    } else {
-                        return "Sorry, I'm having a momentary connection hiccup! Could you send that again? 🔄";
-                    }
-                }
+            let response;
+            try {
+                response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (error) {
+                throw new Error('Could not reach the AI backend. Check that the site is deployed with its Pages Function.');
             }
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                if (response.status === 405) {
+                    throw new Error('HTTP 405: This page is not being served by the Behzad AI Node backend. Deploy the full project as a Render Web Service (not a Static Site), then open or embed the Render service URL.');
+                }
+                throw new Error(data.error || `AI backend returned HTTP ${response.status}.`);
+            }
+            if (!data.reply) throw new Error('The AI backend returned an empty reply.');
+            return data.reply;
         }
 
         // --- 2. BOT PERSONAS & INITIAL STATE ---
@@ -1140,7 +1116,12 @@
                 ? `[The user sent a voice note saying]: "${text}"` 
                 : text;
 
-            const aiReplyText = await callGeminiAPI(bot.systemPrompt, recentHistory, promptForAI);
+            let aiReplyText;
+            try {
+                aiReplyText = await callGeminiAPI(bot.systemPrompt, recentHistory, promptForAI);
+            } catch (error) {
+                aiReplyText = `⚠️ ${error.message || 'The AI service could not reply. Please try again.'}`;
+            }
 
             // Hide typing indicator & display bot response
             typingIndicatorEl.classList.add('hidden');
