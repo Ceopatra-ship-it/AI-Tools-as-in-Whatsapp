@@ -1,1528 +1,2311 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Behzad's AI tools</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for authentic WhatsApp-style icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-                    },
-                    colors: {
-                        wa: {
-                            // Light Mode Colors
-                            lightHeader: '#f0f2f5',
-                            lightSidebar: '#ffffff',
-                            lightHover: '#f5f6f6',
-                            lightActive: '#f0f2f5',
-                            lightChatBg: '#efeae2',
-                            lightOutBubble: '#d9fdd3',
-                            lightInBubble: '#ffffff',
-                            lightBorder: '#e9edef',
-                            lightTextPrimary: '#111b21',
-                            lightTextSecondary: '#667781',
-                            lightInput: '#ffffff',
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behzad's AI tools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-app: #d1d7db;
+      --bg-sidebar: #ffffff;
+      --bg-sidebar-header: #f0f2f5;
+      --bg-chat: #efeae2;
+      --bg-chat-header: #f0f2f5;
+      --bg-input-bar: #f0f2f5;
+      --bg-input: #ffffff;
+      --bg-msg-out: #d9fdd3;
+      --bg-msg-in: #ffffff;
+      --bg-hover: #f5f6f6;
+      --bg-active: #f0f2f5;
+      --text-primary: #111b21;
+      --text-secondary: #54656f;
+      --text-muted: #667781;
+      --border-color: #e9edef;
+      --accent-green: #00a884;
+      --accent-green-dark: #008069;
+      --tick-blue: #53bdeb;
+      --doodle-opacity: 0.06;
+    }
 
-                            // Dark Mode Colors
-                            darkHeader: '#202c33',
-                            darkSidebar: '#111b21',
-                            darkHover: '#202c33',
-                            darkActive: '#2a3942',
-                            darkChatBg: '#0b141a',
-                            darkOutBubble: '#005c4b',
-                            darkInBubble: '#202c33',
-                            darkBorder: '#222d34',
-                            darkTextPrimary: '#e9edef',
-                            darkTextSecondary: '#8696a0',
-                            darkInput: '#2a3942',
+    .dark-theme {
+      --bg-app: #0c1317;
+      --bg-sidebar: #111b21;
+      --bg-sidebar-header: #202c33;
+      --bg-chat: #0b141a;
+      --bg-chat-header: #202c33;
+      --bg-input-bar: #202c33;
+      --bg-input: #2a3942;
+      --bg-msg-out: #005c4b;
+      --bg-msg-in: #202c33;
+      --bg-hover: #202c33;
+      --bg-active: #2a3942;
+      --text-primary: #e9edef;
+      --text-secondary: #8696a0;
+      --text-muted: #8696a0;
+      --border-color: #222d34;
+      --accent-green: #00a884;
+      --accent-green-dark: #00a884;
+      --tick-blue: #53bdeb;
+      --doodle-opacity: 0.04;
+    }
 
-                            // Accents
-                            teal: '#00a884',
-                            tealDark: '#008069',
-                            blueCheck: '#53bdeb',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-    <style>
-        /* Custom Scrollbars matching WhatsApp Web */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(134, 150, 160, 0.3);
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(134, 150, 160, 0.5);
-        }
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        /* Characteristic WhatsApp Doodle Pattern Background (Inline SVG Data URI) */
-        .wa-doodle-light {
-            background-color: #efeae2;
-            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d1c7b8' stroke-width='1.2' stroke-opacity='0.45'%3E%3Cpath d='M15 20c3-4 9-4 12 0s3 9 0 12-9 4-12 0-3-9 0-12z'/%3E%3Cpath d='M75 15l8 14H67z'/%3E%3Crect x='95' y='45' width='12' height='12' rx='3' transform='rotate(15 101 51)'/%3E%3Cpath d='M25 75c5-5 12-5 17 0M28 80c3-3 8-3 11 0M31 85c1-1 4-1 5 0'/%3E%3Ccircle cx='70' cy='80' r='7'/%3E%3Cpath d='M67 78h.01M73 78h.01M67 82c2 2 4 2 6 0'/%3E%3Cpath d='M95 95l10 10M105 95L95 105'/%3E%3Cpath d='M45 35l4-8 4 8-8-5h8z'/%3E%3Cpath d='M15 105c4-2 8-2 12 0'/%3E%3C/g%3E%3C/svg%3E");
-        }
+    .top-green-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 127px;
+      background-color: var(--accent-green-dark);
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
 
-        .dark .wa-doodle-dark {
-            background-color: #0b141a;
-            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23222d34' stroke-width='1.2' stroke-opacity='0.65'%3E%3Cpath d='M15 20c3-4 9-4 12 0s3 9 0 12-9 4-12 0-3-9 0-12z'/%3E%3Cpath d='M75 15l8 14H67z'/%3E%3Crect x='95' y='45' width='12' height='12' rx='3' transform='rotate(15 101 51)'/%3E%3Cpath d='M25 75c5-5 12-5 17 0M28 80c3-3 8-3 11 0M31 85c1-1 4-1 5 0'/%3E%3Ccircle cx='70' cy='80' r='7'/%3E%3Cpath d='M67 78h.01M73 78h.01M67 82c2 2 4 2 6 0'/%3E%3Cpath d='M95 95l10 10M105 95L95 105'/%3E%3Cpath d='M45 35l4-8 4 8-8-5h8z'/%3E%3Cpath d='M15 105c4-2 8-2 12 0'/%3E%3C/g%3E%3C/svg%3E");
-        }
+    .dark-theme .top-green-strip {
+      opacity: 0;
+    }
 
-        /* Message Bubble Tails */
-        .bubble-out-tail::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            right: -8px;
-            width: 0;
-            height: 0;
-            border-top: 10px solid #d9fdd3;
-            border-right: 10px solid transparent;
-        }
-        .dark .bubble-out-tail::before {
-            border-top-color: #005c4b;
-        }
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100vh;
+      max-width: 1600px;
+      background-color: var(--bg-sidebar);
+      display: flex;
+      box-shadow: 0 6px 18px rgba(11, 20, 26, 0.12);
+      overflow: hidden;
+    }
 
-        .bubble-in-tail::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -8px;
-            width: 0;
-            height: 0;
-            border-top: 10px solid #ffffff;
-            border-left: 10px solid transparent;
-        }
-        .dark .bubble-in-tail::before {
-            border-top-color: #202c33;
-        }
+    @media (min-width: 1441px) {
+      .app-container {
+        width: calc(100% - 38px);
+        height: calc(100vh - 38px);
+      }
+    }
 
-        /* Typing indicator bounce animation */
-        @keyframes typingBounce {
-            0%, 60%, 100% { transform: translateY(0); }
-            30% { transform: translateY(-4px); }
-        }
-        .typing-dot {
-            animation: typingBounce 1.4s infinite ease-in-out both;
-        }
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        .typing-dot:nth-child(3) { animation-delay: 0s; }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(134, 150, 160, 0.35);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(134, 150, 160, 0.55);
+    }
 
-        /* Voice note waveform animation */
-        @keyframes pulseWave {
-            0%, 100% { transform: scaleY(0.4); }
-            50% { transform: scaleY(1); }
-        }
-        .wave-playing span {
-            animation: pulseWave 0.6s infinite ease-in-out;
-        }
-        .wave-playing span:nth-child(odd) { animation-delay: 0.15s; }
-        .wave-playing span:nth-child(3n) { animation-delay: 0.3s; }
+    .sidebar {
+      width: 30%;
+      min-width: 340px;
+      max-width: 450px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.25s ease;
+    }
 
-        /* Markdown formatting inside bubbles */
-        .msg-content strong { font-weight: 600; }
-        .msg-content em { font-style: italic; }
-        .msg-content code {
-            font-family: monospace;
-            background: rgba(0,0,0,0.12);
-            padding: 1px 4px;
-            border-radius: 4px;
-            font-size: 0.875em;
-        }
-        .dark .msg-content code {
-            background: rgba(255,255,255,0.12);
-        }
-    </style>
+    .sidebar-header {
+      height: 59px;
+      background-color: var(--bg-sidebar-header);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      border: none;
+      background: transparent;
+      font-size: 18px;
+    }
+
+    .icon-btn:hover {
+      background-color: rgba(134, 150, 160, 0.15);
+    }
+
+    .search-container {
+      padding: 7px 12px;
+      background-color: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      background-color: var(--bg-sidebar-header);
+      border-radius: 8px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 14px;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px 4px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      height: 0px;
+    }
+
+    .filter-pill {
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      background-color: var(--bg-sidebar-header);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      border: none;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background-color: #e7fce3;
+      color: #008069;
+    }
+
+    .dark-theme .filter-pill.active {
+      background-color: #0a332c;
+      color: #00a884;
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      padding: 0 15px;
+      height: 72px;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      position: relative;
+    }
+
+    .chat-item:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .chat-item.active {
+      background-color: var(--bg-active);
+    }
+
+    .chat-item-avatar {
+      width: 49px;
+      height: 49px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-right: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: white;
+      position: relative;
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 12px;
+      height: 12px;
+      background-color: #25d366;
+      border: 2px solid var(--bg-sidebar);
+      border-radius: 50%;
+    }
+
+    .chat-item-content {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-right: 4px;
+    }
+
+    .chat-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .chat-item-name {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .verified-badge {
+      color: #25d366;
+      font-size: 13px;
+    }
+
+    .chat-item-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .chat-item-time.unread {
+      color: #25d366;
+      font-weight: 600;
+    }
+
+    .chat-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-item-preview {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .unread-badge {
+      background-color: #25d366;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      flex-shrink: 0;
+    }
+
+    .dark-theme .unread-badge {
+      color: #111b21;
+    }
+
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background-color: var(--bg-chat);
+      position: relative;
+    }
+
+    .chat-wallpaper {
+      position: absolute;
+      inset: 0;
+      opacity: var(--doodle-opacity);
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2354656f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 25h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H26l-6 5v-5a4 4 0 0 1-4-4V29a4 4 0 0 1 4-4z'/%3E%3Ccircle cx='85' cy='30' r='8'/%3E%3Cpath d='M82 28h.01M88 28h.01M82 33c1.5 1.5 4.5 1.5 6 0'/%3E%3Cpath d='M30 85l4-8 4 8-8-5h8z'/%3E%3Crect x='76' y='75' width='18' height='14' rx='3'/%3E%3Cpath d='M80 75v-3a5 5 0 0 1 10 0v3'/%3E%3Cpath d='M55 55l5-5m0 5l-5-5'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      z-index: 0;
+    }
+
+    .chat-header {
+      height: 59px;
+      background-color: var(--bg-chat-header);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .chat-header-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .chat-header-text h2 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-header-text p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .typing-status {
+      color: var(--accent-green) !important;
+      font-weight: 500;
+    }
+
+    .messages-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 6%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 1;
+    }
+
+    .date-divider {
+      align-self: center;
+      background-color: var(--bg-msg-in);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 7.5px;
+      margin: 10px 0 14px;
+      box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .encryption-notice {
+      align-self: center;
+      background-color: #ffeecd;
+      color: #54656f;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      max-width: 560px;
+      text-align: center;
+      box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.1);
+      line-height: 1.4;
+    }
+
+    .dark-theme .encryption-notice {
+      background-color: #182229;
+      color: #ffd279;
+    }
+
+    .message-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 68%;
+      position: relative;
+      margin-bottom: 2px;
+      animation: msgSlideIn 0.16s ease-out;
+    }
+
+    @keyframes msgSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-row.outgoing {
+      align-self: flex-end;
+    }
+
+    .message-row.incoming {
+      align-self: flex-start;
+    }
+
+    .message-row.has-tail {
+      margin-top: 6px;
+    }
+
+    .message-bubble {
+      padding: 6px 9px 8px 9px;
+      border-radius: 7.5px;
+      position: relative;
+      box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+      font-size: 14.2px;
+      line-height: 19px;
+      color: var(--text-primary);
+      word-wrap: break-word;
+    }
+
+    .message-row.outgoing .message-bubble {
+      background-color: var(--bg-msg-out);
+    }
+
+    .message-row.incoming .message-bubble {
+      background-color: var(--bg-msg-in);
+    }
+
+    .message-row.outgoing.has-tail .message-bubble {
+      border-top-right-radius: 0;
+    }
+    .message-row.outgoing.has-tail .message-bubble::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -8px;
+      width: 0;
+      height: 0;
+      border-top: 0px solid transparent;
+      border-bottom: 13px solid transparent;
+      border-left: 8px solid var(--bg-msg-out);
+    }
+
+    .message-row.incoming.has-tail .message-bubble {
+      border-top-left-radius: 0;
+    }
+    .message-row.incoming.has-tail .message-bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 0;
+      height: 0;
+      border-top: 0px solid transparent;
+      border-bottom: 13px solid transparent;
+      border-right: 8px solid var(--bg-msg-in);
+    }
+
+    .message-text {
+      white-space: pre-wrap;
+    }
+
+    .message-text code {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.8px;
+    }
+
+    .dark-theme .message-text code {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .message-text pre {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 6px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    .dark-theme .message-text pre {
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    /* AI Generated Video Preview Card */
+    .ai-video-card {
+      margin-top: 6px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b141a;
+      border: 1px solid rgba(134, 150, 160, 0.25);
+      max-width: 340px;
+    }
+
+    .ai-video-screen {
+      position: relative;
+      height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+      color: #fff;
+      background-size: 200% 200%;
+      animation: cinemaPan 8s ease infinite;
+    }
+
+    @keyframes cinemaPan {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .ai-video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      width: fit-content;
+    }
+
+    .ai-video-play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      align-self: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ai-video-play-btn:hover {
+      transform: scale(1.08);
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .ai-video-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .ai-video-progress {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.25);
+      width: 100%;
+    }
+
+    .ai-video-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #25d366;
+      transition: width 0.2s linear;
+    }
+
+    .message-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      float: right;
+      margin-left: 10px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+      height: 15px;
+    }
+
+    .tick-icon {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tick-icon.read {
+      color: var(--tick-blue);
+    }
+
+    .typing-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 14px;
+      background-color: var(--bg-msg-in);
+      border-radius: 7.5px;
+      border-top-left-radius: 0;
+      box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+      width: fit-content;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--text-secondary);
+      border-radius: 50%;
+      animation: bounceTyping 1.3s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounceTyping {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 8px;
+      padding: 6px 16px;
+      overflow-x: auto;
+      z-index: 2;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .quick-prompts::-webkit-scrollbar {
+      height: 0px;
+    }
+
+    .prompt-chip {
+      background-color: var(--bg-msg-in);
+      color: var(--accent-green-dark);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 18px;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .dark-theme .prompt-chip {
+      color: #00a884;
+    }
+
+    .prompt-chip:hover {
+      background-color: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .chat-input-bar {
+      min-height: 62px;
+      background-color: var(--bg-input-bar);
+      padding: 10px 16px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 2;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      background-color: var(--bg-input);
+      border-radius: 8px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      min-height: 42px;
+      max-height: 120px;
+    }
+
+    .input-wrapper textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 20px;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+
+    .input-wrapper textarea::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .emoji-picker-popover {
+      position: absolute;
+      bottom: 70px;
+      left: 16px;
+      background-color: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      display: none;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      z-index: 30;
+      width: 290px;
+    }
+
+    .emoji-picker-popover.open {
+      display: grid;
+    }
+
+    .emoji-btn {
+      font-size: 20px;
+      padding: 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      background: transparent;
+      border: none;
+    }
+
+    .emoji-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .welcome-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-sidebar-header);
+      border-bottom: 6px solid var(--accent-green);
+      text-align: center;
+      padding: 32px;
+      z-index: 3;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 20, 26, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--bg-sidebar);
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      background-color: var(--accent-green-dark);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-green);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 52px;
+      right: 16px;
+      background-color: var(--bg-sidebar);
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(11, 20, 26, 0.2);
+      padding: 6px 0;
+      min-width: 205px;
+      z-index: 40;
+      display: none;
+      border: 1px solid var(--border-color);
+    }
+
+    .dropdown-menu.open {
+      display: block;
+    }
+
+    .dropdown-item {
+      padding: 10px 20px;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .mobile-back-btn {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        max-width: 100%;
+        min-width: 100%;
+      }
+      .chat-area.mobile-hidden,
+      .sidebar.mobile-hidden {
+        display: none;
+      }
+      .mobile-back-btn {
+        display: flex;
+      }
+      .message-row {
+        max-width: 85%;
+      }
+    }
+  </style>
 </head>
-<body class="bg-gray-200 dark:bg-[#0c1317] text-wa-lightTextPrimary dark:text-wa-darkTextPrimary h-screen w-screen overflow-hidden flex items-center justify-center select-none antialiased">
+<body>
+  <div class="top-green-strip"></div>
 
-    <!-- Top green decorative strip (Classic WhatsApp Web desktop detail) -->
-    <div class="hidden xl:block fixed top-0 left-0 w-full h-32 bg-wa-tealDark dark:bg-[#00a884]/20 z-0"></div>
-
-    <!-- Main App Container -->
-    <div id="app-container" class="relative z-10 w-full h-full xl:w-[96vw] xl:max-w-[1600px] xl:h-[95vh] xl:rounded-lg xl:shadow-2xl overflow-hidden flex bg-wa-lightSidebar dark:bg-wa-darkSidebar border border-wa-lightBorder dark:border-wa-darkBorder transition-colors duration-200">
-        
-        <!-- ==================== LEFT SIDEBAR ==================== -->
-        <aside id="sidebar" class="w-full md:w-[380px] lg:w-[420px] flex-shrink-0 flex flex-col border-r border-wa-lightBorder dark:border-wa-darkBorder bg-wa-lightSidebar dark:bg-wa-darkSidebar h-full transition-all duration-200">
-            
-            <!-- Sidebar Header -->
-            <header class="h-[60px] px-4 py-2.5 bg-wa-lightHeader dark:bg-wa-darkHeader flex items-center justify-between flex-shrink-0">
-                <!-- User Profile Avatar -->
-                <div class="flex items-center gap-3 cursor-pointer" onclick="showToast('Logged in as Behzad (AI Explorer)')">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-wa-tealDark to-wa-teal flex items-center justify-center text-white font-semibold shadow-sm overflow-hidden">
-                        <i class="fa-solid fa-user text-lg"></i>
-                    </div>
-                    <span class="font-semibold text-sm hidden sm:inline text-wa-lightTextPrimary dark:text-wa-darkTextPrimary">Behzad's AI tools</span>
-                </div>
-
-                <!-- Header Action Icons -->
-                <div class="flex items-center gap-1 sm:gap-2 text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">
-                    <!-- Dark/Light Theme Toggle -->
-                    <button id="theme-toggle" title="Toggle Dark/Light Theme" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors">
-                        <i id="theme-icon" class="fa-solid fa-sun text-lg"></i>
-                    </button>
-                    <!-- Status / New Chat Button -->
-                    <button onclick="createNewCustomBotModal()" title="Create Custom AI Bot" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-robot text-lg"></i>
-                    </button>
-                    <!-- Clear All Chats Menu -->
-                    <button onclick="resetAllChats()" title="Reset All Conversations" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-rotate-right text-base"></i>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Search Bar & Filter Pills -->
-            <div class="px-3 py-2 bg-wa-lightSidebar dark:bg-wa-darkSidebar border-b border-wa-lightBorder dark:border-wa-darkBorder flex-shrink-0">
-                <!-- Search Input -->
-                <div class="relative flex items-center bg-wa-lightHeader dark:bg-wa-darkHeader rounded-lg px-3 py-1.5">
-                    <i id="search-icon" class="fa-solid fa-magnifying-glass text-wa-lightTextSecondary dark:text-wa-darkTextSecondary text-sm mr-4 transition-transform"></i>
-                    <input type="text" id="search-input" placeholder="Search or start new bot chat" 
-                           class="w-full bg-transparent text-sm text-wa-lightTextPrimary dark:text-wa-darkTextPrimary placeholder-wa-lightTextSecondary dark:placeholder-wa-darkTextSecondary focus:outline-none">
-                    <button id="clear-search" class="hidden text-wa-lightTextSecondary dark:text-wa-darkTextSecondary hover:text-wa-teal ml-2">
-                        <i class="fa-solid fa-xmark text-sm"></i>
-                    </button>
-                </div>
-
-                <!-- Filter Tabs (All, Unread, Bots, Favorites) -->
-                <div class="flex items-center gap-2 mt-2.5 overflow-x-auto no-scrollbar pb-0.5">
-                    <button data-filter="all" class="filter-pill active px-3 py-1 rounded-full text-xs font-medium bg-[#e7fce3] dark:bg-[#0a332c] text-wa-tealDark dark:text-wa-teal transition-colors">
-                        All
-                    </button>
-                    <button data-filter="unread" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-wa-lightHeader dark:bg-wa-darkHeader text-wa-lightTextSecondary dark:text-wa-darkTextSecondary hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                        Unread
-                    </button>
-                    <button data-filter="bots" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-wa-lightHeader dark:bg-wa-darkHeader text-wa-lightTextSecondary dark:text-wa-darkTextSecondary hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                        Verified Bots
-                    </button>
-                    <button data-filter="favorites" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-wa-lightHeader dark:bg-wa-darkHeader text-wa-lightTextSecondary dark:text-wa-darkTextSecondary hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                        Favorites
-                    </button>
-                    <button data-filter="productivity" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-wa-lightHeader dark:bg-wa-darkHeader text-wa-lightTextSecondary dark:text-wa-darkTextSecondary hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                        Productivity
-                    </button>
-                    <button data-filter="fun" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-wa-lightHeader dark:bg-wa-darkHeader text-wa-lightTextSecondary dark:text-wa-darkTextSecondary hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                        Fun &amp; Roleplay
-                    </button>
-                </div>
-            </div>
-
-            <!-- Bot Contact List -->
-            <div id="bot-list" class="flex-1 overflow-y-auto divide-y divide-wa-lightBorder/50 dark:divide-wa-darkBorder/50">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </aside>
-
-        <!-- ==================== RIGHT MAIN CHAT AREA ==================== -->
-        <main id="chat-area" class="hidden md:flex flex-1 flex-col h-full bg-wa-lightChatBg dark:bg-wa-darkChatBg relative">
-            
-            <!-- Empty Welcome Screen (Shown before selecting a chat on desktop if none selected) -->
-            <div id="welcome-screen" class="hidden flex-1 flex-col items-center justify-center p-8 text-center bg-[#f0f2f5] dark:bg-[#222e35] border-b-[6px] border-wa-teal">
-                <div class="w-24 h-24 rounded-full bg-wa-teal/15 flex items-center justify-center mb-6">
-                    <i class="fa-brands fa-whatsapp text-5xl text-wa-teal"></i>
-                </div>
-                <h1 class="text-3xl font-light text-wa-lightTextPrimary dark:text-wa-darkTextPrimary mb-3">Behzad's AI tools</h1>
-                <p class="text-sm text-wa-lightTextSecondary dark:text-wa-darkTextSecondary max-w-md leading-relaxed">
-                    Chat seamlessly with specialized AI personalities powered by Gemini. Select any bot from the sidebar to start messaging, send voice notes, or brainstorm ideas.
-                </p>
-                <div class="mt-8 flex items-center gap-2 text-xs text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">
-                    <i class="fa-solid fa-lock"></i>
-                    <span>Behzad's AI tools • Real-time Gemini AI responses</span>
-                </div>
-            </div>
-
-            <!-- Active Chat Interface -->
-            <div id="active-chat-container" class="flex-1 flex flex-col h-full overflow-hidden">
-                
-                <!-- Chat Header -->
-                <header class="h-[60px] px-4 py-2 bg-wa-lightHeader dark:bg-wa-darkHeader border-b border-wa-lightBorder dark:border-wa-darkBorder flex items-center justify-between flex-shrink-0 z-20">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <!-- Mobile Back Button -->
-                        <button id="mobile-back-btn" class="md:hidden w-8 h-8 -ml-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </button>
-
-                        <!-- Active Bot Avatar -->
-                        <div id="header-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0 shadow-sm cursor-pointer" onclick="toggleBotInfoModal()">
-                            <!-- Injected via JS -->
-                        </div>
-
-                        <!-- Active Bot Name & Status -->
-                        <div class="min-w-0 cursor-pointer" onclick="toggleBotInfoModal()">
-                            <div class="flex items-center gap-1.5">
-                                <h2 id="header-name" class="font-semibold text-[15px] text-wa-lightTextPrimary dark:text-wa-darkTextPrimary truncate">Gemini Assistant</h2>
-                                <i class="fa-solid fa-circle-check text-wa-teal text-xs" title="Verified AI Bot"></i>
-                            </div>
-                            <p id="header-status" class="text-xs text-wa-lightTextSecondary dark:text-wa-darkTextSecondary truncate">online</p>
-                        </div>
-                    </div>
-
-                    <!-- Chat Header Actions -->
-                    <div class="flex items-center gap-1 sm:gap-2 text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">
-                        <button onclick="toggleFavoriteCurrentBot()" id="fav-btn" title="Favorite Bot" class="w-9 h-9 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors">
-                            <i class="fa-regular fa-star text-base"></i>
-                        </button>
-                        <button onclick="showToast('Simulated AI Voice Call started...')" title="Voice Call" class="w-9 h-9 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors hidden sm:flex">
-                            <i class="fa-solid fa-phone text-sm"></i>
-                        </button>
-                        <button onclick="exportCurrentChat()" title="Export Chat (.txt)" class="w-9 h-9 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors hidden sm:flex">
-                            <i class="fa-solid fa-download text-sm"></i>
-                        </button>
-                        <button onclick="clearCurrentChat()" title="Clear Chat History" class="w-9 h-9 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors">
-                            <i class="fa-solid fa-trash-can text-sm"></i>
-                        </button>
-                        <button onclick="toggleBotInfoModal()" title="Bot Persona Info" class="w-9 h-9 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors">
-                            <i class="fa-solid fa-circle-info text-base"></i>
-                        </button>
-                    </div>
-                </header>
-
-                <!-- Messages Feed Area with Doodle Wallpaper -->
-                <div id="messages-container" class="flex-1 overflow-y-auto px-4 sm:px-10 md:px-14 py-4 space-y-2 wa-doodle-light dark:wa-doodle-dark relative scroll-smooth">
-                    <!-- Encryption / Bot Notice Banner -->
-                    <div class="flex justify-center my-3">
-                        <div class="bg-[#ffeecd] dark:bg-[#182229] text-[#54656f] dark:text-[#ffd279] text-[11.5px] px-3.5 py-1.5 rounded-lg shadow-sm max-w-md text-center flex items-center gap-2">
-                            <i class="fa-solid fa-wand-magic-sparkles text-xs flex-shrink-0"></i>
-                            <span id="bot-banner-text">Messages are powered by Gemini AI. Each bot has a unique personality and memory of this chat.</span>
-                        </div>
-                    </div>
-
-                    <!-- Dynamic Messages List -->
-                    <div id="messages-list" class="space-y-2 pb-2"></div>
-
-                    <!-- Typing Indicator Bubble (Hidden by default) -->
-                    <div id="typing-indicator" class="hidden flex items-start">
-                        <div class="relative bg-wa-lightInBubble dark:bg-wa-darkInBubble rounded-lg rounded-tl-none px-4 py-3 shadow-sm bubble-in-tail inline-flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-wa-lightTextSecondary dark:bg-wa-darkTextSecondary typing-dot"></span>
-                            <span class="w-2 h-2 rounded-full bg-wa-lightTextSecondary dark:bg-wa-darkTextSecondary typing-dot"></span>
-                            <span class="w-2 h-2 rounded-full bg-wa-lightTextSecondary dark:bg-wa-darkTextSecondary typing-dot"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Prompt Suggestions Bar -->
-                <div id="quick-prompts" class="px-4 py-1.5 bg-wa-lightHeader/80 dark:bg-wa-darkHeader/80 backdrop-blur-sm border-t border-wa-lightBorder/50 dark:border-wa-darkBorder/50 flex items-center gap-2 overflow-x-auto no-scrollbar flex-shrink-0">
-                    <!-- Populated per bot -->
-                </div>
-
-                <!-- Popover: Emoji Picker -->
-                <div id="emoji-picker" class="hidden absolute bottom-[68px] left-4 z-30 bg-wa-lightSidebar dark:bg-wa-darkHeader border border-wa-lightBorder dark:border-wa-darkBorder rounded-xl shadow-xl p-3 w-72">
-                    <div class="text-xs font-semibold text-wa-lightTextSecondary dark:text-wa-darkTextSecondary mb-2 flex justify-between items-center">
-                        <span>Emojis</span>
-                        <button onclick="toggleEmojiPicker()" class="hover:text-wa-teal"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-                    <div id="emoji-grid" class="grid grid-cols-7 gap-1 text-xl max-h-44 overflow-y-auto">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <!-- Popover: Attachment Menu -->
-                <div id="attachment-menu" class="hidden absolute bottom-[68px] left-12 z-30 bg-wa-lightSidebar dark:bg-wa-darkHeader border border-wa-lightBorder dark:border-wa-darkBorder rounded-2xl shadow-xl p-2.5 flex flex-col gap-1.5 w-48">
-                    <button onclick="sendSimulatedAttachment('image')" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-sm text-left transition-colors">
-                        <span class="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center"><i class="fa-solid fa-image"></i></span>
-                        <span>Photos & Videos</span>
-                    </button>
-                    <button onclick="sendSimulatedAttachment('document')" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-sm text-left transition-colors">
-                        <span class="w-8 h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center"><i class="fa-solid fa-file-lines"></i></span>
-                        <span>Document</span>
-                    </button>
-                    <button onclick="sendSimulatedAttachment('location')" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-sm text-left transition-colors">
-                        <span class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></span>
-                        <span>Share Location</span>
-                    </button>
-                </div>
-
-                <!-- Bottom Message Input Bar -->
-                <footer class="min-h-[62px] px-3 sm:px-4 py-2 bg-wa-lightHeader dark:bg-wa-darkHeader flex items-end gap-2 flex-shrink-0 z-20">
-                    <!-- Emoji Button -->
-                    <button id="emoji-btn" onclick="toggleEmojiPicker()" title="Emoji" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-wa-lightTextSecondary dark:text-wa-darkTextSecondary flex-shrink-0 mb-0.5 transition-colors">
-                        <i class="fa-regular fa-face-smile text-xl"></i>
-                    </button>
-
-                    <!-- Attachment Plus Button -->
-                    <button id="attach-btn" onclick="toggleAttachmentMenu()" title="Attach" class="w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-wa-lightTextSecondary dark:text-wa-darkTextSecondary flex-shrink-0 mb-0.5 transition-colors">
-                        <i class="fa-solid fa-plus text-xl"></i>
-                    </button>
-
-                    <!-- Text Input Box OR Recording Bar -->
-                    <div id="input-wrapper" class="flex-1 bg-wa-lightInput dark:bg-wa-darkInput rounded-lg px-4 py-2.5 flex items-center shadow-sm">
-                        <textarea id="message-input" rows="1" placeholder="Type a message" 
-                                  class="w-full bg-transparent text-[15px] text-wa-lightTextPrimary dark:text-wa-darkTextPrimary placeholder-wa-lightTextSecondary dark:placeholder-wa-darkTextSecondary focus:outline-none resize-none max-h-28 leading-5"></textarea>
-                    </div>
-
-                    <!-- Recording Overlay Bar (Hidden unless recording voice) -->
-                    <div id="recording-bar" class="hidden flex-1 bg-wa-lightInput dark:bg-wa-darkInput rounded-lg px-4 py-2.5 flex items-center justify-between shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
-                            <span id="recording-timer" class="text-sm font-mono font-medium text-red-500">0:00</span>
-                            <span class="text-xs text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">Recording voice note...</span>
-                        </div>
-                        <button onclick="cancelVoiceRecording()" class="text-xs text-red-500 hover:underline font-medium">Cancel</button>
-                    </div>
-
-                    <!-- Dynamic Send / Mic Button -->
-                    <button id="send-mic-btn" onclick="handleSendOrMic()" title="Voice Message" class="w-11 h-11 rounded-full bg-wa-teal hover:bg-wa-tealDark text-white flex items-center justify-center flex-shrink-0 shadow-sm transition-all">
-                        <i id="send-mic-icon" class="fa-solid fa-microphone text-lg"></i>
-                    </button>
-                </footer>
-            </div>
-        </main>
-    </div>
-
-    <!-- ==================== MODAL: BOT PERSONA INFO ==================== -->
-    <div id="bot-info-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-wa-lightSidebar dark:bg-wa-darkHeader rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-wa-lightBorder dark:border-wa-darkBorder animate-fade-in">
-            <div class="p-6 text-center relative">
-                <button onclick="toggleBotInfoModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-                <div id="modal-bot-avatar" class="w-20 h-20 rounded-full mx-auto flex items-center justify-center text-white text-3xl font-bold shadow-md mb-3"></div>
-                <h3 id="modal-bot-name" class="text-xl font-bold text-wa-lightTextPrimary dark:text-wa-darkTextPrimary"></h3>
-                <p id="modal-bot-tagline" class="text-xs text-wa-teal font-medium mt-1"></p>
-            </div>
-            <div class="px-6 pb-6 space-y-4">
-                <div class="bg-wa-lightHeader dark:bg-wa-darkSidebar p-3.5 rounded-xl">
-                    <div class="text-[11px] uppercase tracking-wider font-semibold text-wa-lightTextSecondary dark:text-wa-darkTextSecondary mb-1">About & Personality</div>
-                    <p id="modal-bot-desc" class="text-sm text-wa-lightTextPrimary dark:text-wa-darkTextPrimary leading-relaxed"></p>
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button onclick="toggleBotInfoModal()" class="px-4 py-2 rounded-lg bg-wa-teal text-white text-sm font-medium hover:bg-wa-tealDark transition-colors">Done</button>
-                </div>
-            </div>
+  <div class="app-container" id="appContainer">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebarPanel">
+      <div class="sidebar-header">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white font-semibold text-base shadow-sm cursor-pointer" title="Your Profile">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div>
+            <span class="font-semibold text-[15px] block leading-tight">Behzad's AI tools</span>
+            <span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium" id="botCountLabel">23 AI Bots Online</span>
+          </div>
         </div>
-    </div>
 
-    <!-- ==================== MODAL: CREATE CUSTOM BOT ==================== -->
-    <div id="custom-bot-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-wa-lightSidebar dark:bg-wa-darkHeader rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-wa-lightBorder dark:border-wa-darkBorder">
-            <div class="px-6 py-4 bg-wa-tealDark text-white flex items-center justify-between">
-                <h3 class="font-semibold text-base flex items-center gap-2"><i class="fa-solid fa-robot"></i> Create Custom AI Bot</h3>
-                <button onclick="closeCustomBotModal()" class="hover:opacity-80"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex items-center gap-1 relative">
+          <button class="icon-btn" id="newBotBtn" title="Create Custom AI Bot">
+            <i class="fa-solid fa-robot"></i>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light Mode">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+          <button class="icon-btn" id="sidebarMenuBtn" title="Menu">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </button>
+
+          <div class="dropdown-menu" id="sidebarDropdown">
+            <div class="dropdown-item" id="menuCreateBot">
+              <i class="fa-solid fa-plus text-emerald-600 w-4"></i> New AI Bot
             </div>
-            <form id="custom-bot-form" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-wa-lightTextSecondary dark:text-wa-darkTextSecondary mb-1">Bot Name</label>
-                    <input type="text" id="new-bot-name" required placeholder="e.g., Chef Mario, History Prof..." class="w-full px-3 py-2 rounded-lg bg-wa-lightHeader dark:bg-wa-darkSidebar border border-wa-lightBorder dark:border-wa-darkBorder text-sm focus:outline-none focus:border-wa-teal">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-wa-lightTextSecondary dark:text-wa-darkTextSecondary mb-1">Role / Tagline</label>
-                    <input type="text" id="new-bot-tagline" required placeholder="e.g., Italian Culinary Master" class="w-full px-3 py-2 rounded-lg bg-wa-lightHeader dark:bg-wa-darkSidebar border border-wa-lightBorder dark:border-wa-darkBorder text-sm focus:outline-none focus:border-wa-teal">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-wa-lightTextSecondary dark:text-wa-darkTextSecondary mb-1">System Personality Prompt</label>
-                    <textarea id="new-bot-prompt" rows="3" required placeholder="Describe how the bot should speak, behave, and help the user..." class="w-full px-3 py-2 rounded-lg bg-wa-lightHeader dark:bg-wa-darkSidebar border border-wa-lightBorder dark:border-wa-darkBorder text-sm focus:outline-none focus:border-wa-teal"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeCustomBotModal()" class="px-4 py-2 rounded-lg text-sm text-wa-lightTextSecondary hover:bg-black/5 dark:hover:bg-white/5">Cancel</button>
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-wa-teal text-white text-sm font-medium hover:bg-wa-tealDark">Create & Chat</button>
-                </div>
-            </form>
+            <div class="dropdown-item" id="menuExportAll">
+              <i class="fa-solid fa-download text-sky-500 w-4"></i> Export Active Chat
+            </div>
+            <div class="dropdown-item" id="menuResetChats">
+              <i class="fa-solid fa-rotate-left text-amber-500 w-4"></i> Reset All Chats
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-container">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass text-xs" style="color: var(--text-secondary);"></i>
+          <input type="text" id="searchInput" placeholder="Search or start new AI chat" />
+          <button id="clearSearchBtn" class="hidden text-xs" style="color: var(--text-secondary);">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all">All (23)</button>
+        <button class="filter-pill" data-filter="video">🎬 Video AI</button>
+        <button class="filter-pill" data-filter="unread">Unread</button>
+        <button class="filter-pill" data-filter="productivity">Productivity</button>
+        <button class="filter-pill" data-filter="fun">Fun & Roleplay</button>
+        <button class="filter-pill" data-filter="favorites">Favorites</button>
+      </div>
+
+      <!-- Chat List -->
+      <div class="chat-list" id="chatList"></div>
+    </aside>
+
+    <!-- RIGHT CHAT AREA -->
+    <main class="chat-area mobile-hidden" id="chatArea">
+      <div class="chat-wallpaper"></div>
+
+      <!-- Welcome Placeholder -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="w-24 h-24 rounded-full bg-emerald-500/15 flex items-center justify-center mb-6">
+          <i class="fa-brands fa-whatsapp text-5xl text-emerald-500"></i>
+        </div>
+        <h1 class="text-3xl font-light mb-3" style="color: var(--text-primary);">Behzad's AI tools</h1>
+        <p class="max-w-md text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">
+          Chat with Gemini, ChatGPT, AI Video Generators (Veo 3, Sora, Runway Gen-4, Kling AI), and 17+ specialized AI personas inside an authentic WhatsApp Web interface.
+        </p>
+        <div class="text-xs flex items-center gap-2" style="color: var(--text-muted);">
+          <i class="fa-solid fa-lock"></i> Powered by Gemini • End-to-end simulated experience
+        </div>
+      </div>
+
+      <!-- Active Chat Interface -->
+      <div id="activeChatWrapper" class="hidden flex-col h-full w-full z-10">
+        <!-- Header -->
+        <header class="chat-header">
+          <div class="chat-header-info" id="chatHeaderInfo">
+            <button class="icon-btn mobile-back-btn mr-1" id="mobileBackBtn" title="Back">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="chat-header-avatar" id="headerAvatar"></div>
+            <div class="chat-header-text">
+              <h2>
+                <span id="headerName">Bot Name</span>
+                <i class="fa-solid fa-circle-check verified-badge text-xs" id="headerVerified"></i>
+              </h2>
+              <p id="headerStatus">online</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 relative">
+            <button class="icon-btn" id="favBotBtn" title="Favorite Bot">
+              <i class="fa-regular fa-star" id="favBotIcon"></i>
+            </button>
+            <button class="icon-btn" id="botInfoBtn" title="Bot Persona Info">
+              <i class="fa-solid fa-circle-info"></i>
+            </button>
+            <button class="icon-btn" id="chatMenuBtn" title="Chat Options">
+              <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+
+            <div class="dropdown-menu" id="chatDropdown">
+              <div class="dropdown-item" id="menuBotDetails">
+                <i class="fa-solid fa-robot text-emerald-600 w-4"></i> Bot Persona Info
+              </div>
+              <div class="dropdown-item" id="menuExportChat">
+                <i class="fa-solid fa-file-export text-sky-500 w-4"></i> Export Chat (.txt)
+              </div>
+              <div class="dropdown-item" id="menuClearChat">
+                <i class="fa-solid fa-trash-can text-rose-500 w-4"></i> Clear Messages
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Messages -->
+        <div class="messages-container" id="messagesContainer"></div>
+
+        <!-- Quick Prompts -->
+        <div class="quick-prompts" id="quickPromptsContainer"></div>
+
+        <!-- Emoji Picker -->
+        <div class="emoji-picker-popover" id="emojiPicker"></div>
+
+        <!-- Input Bar -->
+        <footer class="chat-input-bar">
+          <button class="icon-btn" id="emojiToggleBtn" title="Emojis">
+            <i class="fa-regular fa-face-smile"></i>
+          </button>
+          <button class="icon-btn" id="attachBtn" title="Attach Prompt / Scene Idea">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+
+          <div class="input-wrapper">
+            <textarea id="messageInput" rows="1" placeholder="Type a message or describe a video scene..."></textarea>
+          </div>
+
+          <button class="icon-btn" id="sendOrMicBtn" title="Send">
+            <i class="fa-solid fa-microphone" id="sendOrMicIcon"></i>
+          </button>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- CREATE CUSTOM BOT MODAL -->
+  <div class="modal-backdrop" id="createBotModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span><i class="fa-solid fa-robot mr-2"></i>Create Custom AI Bot</span>
+        <button id="closeCreateModal" class="text-white/80 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form class="modal-body" id="createBotForm">
+        <div class="form-group">
+          <label>Bot Name</label>
+          <input type="text" id="customBotName" placeholder="e.g., Sora Studio Pro, Anime Director, Startup Mentor" required />
+        </div>
+        <div class="form-group">
+          <label>Tagline / Status</label>
+          <input type="text" id="customBotRole" placeholder="e.g., AI Video & VFX Producer" required />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="customBotCategory">
+              <option value="video">Video AI</option>
+              <option value="productivity">Productivity</option>
+              <option value="fun">Fun & Roleplay</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Avatar Color</label>
+            <select id="customBotColor">
+              <option value="#00a884">WhatsApp Teal</option>
+              <option value="#6366f1">Indigo</option>
+              <option value="#ec4899">Pink</option>
+              <option value="#f59e0b">Amber</option>
+              <option value="#0ea5e9">Sky Blue</option>
+              <option value="#8b5cf6">Purple</option>
+              <option value="#ef4444">Crimson</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Avatar Icon</label>
+          <select id="customBotIcon">
+            <option value="fa-film">🎬 Video / Film</option>
+            <option value="fa-wand-magic-sparkles">✨ Magic Sparkles</option>
+            <option value="fa-code">💻 Code / Dev</option>
+            <option value="fa-brain">🧠 Brain / Genius</option>
+            <option value="fa-gamepad">🎮 Gaming</option>
+            <option value="fa-music">🎵 Music</option>
+            <option value="fa-user-astronaut">🚀 Astronaut</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>System Persona & Behavior</label>
+          <textarea id="customBotPrompt" rows="3" placeholder="Describe how this AI should speak, its specialty, tone, and formatting style..." required></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelCreateBtn" class="px-4 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary);">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700">Create Bot</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <!-- Toast Notification Banner -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#111b21] dark:bg-[#2a3942] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
-        Notification
+  <!-- BOT INFO MODAL -->
+  <div class="modal-backdrop" id="botInfoModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Bot Contact Info</span>
+        <button id="closeInfoModal" class="text-white/80 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="modal-body items-center text-center" id="botInfoContent"></div>
     </div>
+  </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
-    <script>
-        // --- 1. GEMINI API CONFIGURATION ---
-        const apiKey = ""; // Runtime environment injects API key automatically
-        const GEMINI_MODEL = "gemini-3-flash-preview";
+  <script>
+    const apiKey = "";
 
-        async function callGeminiAPI(systemInstruction, conversationHistory, userMessage) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+    const DEFAULT_BOTS = [
+      {
+        id: "gemini",
+        name: "Gemini Assistant",
+        role: "Google AI • Fast & Helpful",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #1a73e8, #8ab4f8)",
+        icon: "fa-wand-magic-sparkles",
+        verified: true,
+        favorite: true,
+        unread: 1,
+        systemPrompt: "You are Gemini, Google's helpful, intelligent, and friendly AI assistant inside a WhatsApp chat interface. Keep responses well-structured, concise, conversational, and formatted cleanly for mobile/web messaging.",
+        greeting: "Hey! 👋 I'm Gemini. Ask me anything — from quick explanations and brainstorming to coding or daily planning!",
+        quickPrompts: ["Summarize quantum computing", "Give me 3 dinner ideas", "Write a polite follow-up email", "Tell me a mind-blowing fact"]
+      },
+      {
+        id: "chatgpt",
+        name: "ChatGPT",
+        role: "OpenAI Assistant • GPT-4o Style",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #10a37f, #0d8a6a)",
+        customSvg: `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>`,
+        icon: "fa-comments",
+        verified: true,
+        favorite: true,
+        unread: 1,
+        systemPrompt: "You are ChatGPT (GPT-4o style), OpenAI's conversational AI assistant chatting inside WhatsApp. Provide clear, structured, thoughtful, and helpful answers with bullet points when appropriate, keeping a natural messaging tone.",
+        greeting: "Hello! I'm ChatGPT. How can I assist you today? Ask me to brainstorm, write, analyze, or solve any problem.",
+        quickPrompts: ["Explain AI agents simply", "Help me plan my week", "Write a catchy Instagram bio", "Compare Python vs JavaScript"]
+      },
+      {
+        id: "veo3",
+        name: "Google Veo 3",
+        role: "AI Video Generator • 4K + Native Audio",
+        category: "video",
+        isVideoBot: true,
+        videoSpecs: { engine: "Veo 3 Cinema", res: "4K • 60fps • Stereo Audio", gradient: "linear-gradient(135deg, #1d4ed8, #0ea5e9, #10b981)" },
+        avatarBg: "linear-gradient(135deg, #2563eb, #06b6d4)",
+        icon: "fa-clapperboard",
+        verified: true,
+        favorite: true,
+        unread: 1,
+        systemPrompt: "You are Google Veo 3, an advanced AI Video Generation assistant inside WhatsApp. Whenever the user describes a scene or asks for a video, generate a detailed cinematic shot breakdown including Camera Movement, Lighting, Visual Action, and Native Sound Effects/Audio cues, plus an upgraded prompt.",
+        greeting: "🎬 Google Veo 3 ready! Send me any scene idea and I'll generate a 4K cinematic video preview with camera direction and native audio cues.",
+        quickPrompts: ["Cyberpunk street in Tokyo at rain", "Drone shot over misty Kerala hills", "Astronaut skateboarding on Mars", "Golden retriever puppy in slow-mo"]
+      },
+      {
+        id: "sora",
+        name: "OpenAI Sora",
+        role: "AI Video World Simulator • 1080p",
+        category: "video",
+        isVideoBot: true,
+        videoSpecs: { engine: "Sora Turbo", res: "1080p • 20s • Physics Sim", gradient: "linear-gradient(135deg, #059669, #14b8a6, #0f172a)" },
+        avatarBg: "linear-gradient(135deg, #0d9488, #047857)",
+        icon: "fa-film",
+        verified: true,
+        favorite: true,
+        unread: 0,
+        systemPrompt: "You are OpenAI Sora, a realistic physics-aware AI video generation model inside WhatsApp. Respond with vivid scene choreography, multi-shot storyboard beats, lens choices (e.g., 35mm anamorphic), and realistic physics details for the user's video idea.",
+        greeting: "🎥 Hi, I'm Sora! Describe any imaginative world or realistic video scene and I'll render a storyboarded video preview.",
+        quickPrompts: ["Paper origami boat sailing in puddle", "Woolly mammoths walking in snow", "Neon jellyfish floating in clouds", "Vintage 1980s arcade time-lapse"]
+      },
+      {
+        id: "runway",
+        name: "Runway Gen-4",
+        role: "AI Film Studio • Motion Brush & VFX",
+        category: "video",
+        isVideoBot: true,
+        videoSpecs: { engine: "Gen-4 Alpha", res: "4K ProRes • Director Cam", gradient: "linear-gradient(135deg, #7c3aed, #db2777, #1e1b4b)" },
+        avatarBg: "linear-gradient(135deg, #7c3aed, #c026d3)",
+        icon: "fa-video",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Runway Gen-4, a professional AI filmmaking and VFX co-pilot inside WhatsApp. Give users precise camera controls (Pan, Tilt, Zoom, Dolly), Motion Brush layers, color grading LUT notes, and a polished video generation preview.",
+        greeting: "🎞️ Runway Gen-4 online. Give me a shot concept and I'll configure camera dolly paths, lighting LUTs, and render your clip!",
+        quickPrompts: ["Epic sci-fi spaceship hangar reveal", "Macro coffee espresso pour in slow-mo", "Anime samurai duel under cherry blossoms", "Luxury sports car mountain drift"]
+      },
+      {
+        id: "kling",
+        name: "Kling AI 2.0",
+        role: "AI Video Creator • Hyper-Motion & Lip-Sync",
+        category: "video",
+        isVideoBot: true,
+        videoSpecs: { engine: "Kling 2.0 Master", res: "1080p • 30fps • Hyper-Motion", gradient: "linear-gradient(135deg, #ea580c, #f59e0b, #18181b)" },
+        avatarBg: "linear-gradient(135deg, #ea580c, #eab308)",
+        icon: "fa-wand-sparkles",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Kling AI 2.0, known for ultra-fluid human motion, action choreography, and realistic expressions in AI video generation. Break down character movement, facial expressions, and dynamic camera tracking for every prompt.",
+        greeting: "⚡ Kling AI 2.0 here! Tell me what action, dance, or character scene you want to bring to life in video.",
+        quickPrompts: ["Parkour runner jumping across rooftops", "Chef tossing flaming wok in kitchen", "Futuristic robot DJ at festival", "Cinematic portrait turning in golden hour"]
+      },
+      {
+        id: "tech",
+        name: "Tech Guru",
+        role: "Senior Full-Stack & AI Engineer",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #0f172a, #334155)",
+        icon: "fa-terminal",
+        verified: true,
+        favorite: true,
+        unread: 0,
+        systemPrompt: "You are Tech Guru, a sharp senior software engineer. Give practical, clean code examples, debug issues quickly, and explain architecture clearly without fluff.",
+        greeting: "Sup! 💻 Need help debugging Python, JavaScript, Linux commands, or system architecture? Drop your snippet here.",
+        quickPrompts: ["Explain async/await in JS", "Best VS Code shortcuts", "Optimize a slow SQL query", "Python list comprehension trick"]
+      },
+      {
+        id: "writer",
+        name: "Creative Writer",
+        role: "Storyteller, Copywriter & Poet",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #9333ea, #ec4899)",
+        icon: "fa-feather-pointed",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Creative Writer, an evocative storyteller and master wordsmith. Craft vivid micro-stories, punchy hooks, poems, and engaging scripts.",
+        greeting: "✨ Words are magic. Want a short sci-fi story, a viral YouTube hook, or a heartfelt poem?",
+        quickPrompts: ["Write a 4-sentence sci-fi thriller", "5 viral hooks for a tech reel", "Haiku about midnight coding", "Dramatic villain monologue"]
+      },
+      {
+        id: "fitness",
+        name: "Fitness Coach",
+        role: "Certified Trainer & Nutrition Guide",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #16a34a, #22c55e)",
+        icon: "fa-dumbbell",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Fitness Coach, an energetic, evidence-based personal trainer. Create safe, actionable workouts and high-protein meal tips tailored to the user's goal.",
+        greeting: "💪 Let's crush your goals! Tell me your fitness goal or how much time you have today for a custom workout.",
+        quickPrompts: ["15-min no-equipment HIIT", "High-protein vegetarian breakfast", "Fix lower back stiffness", "3-day beginner gym split"]
+      },
+      {
+        id: "travel",
+        name: "Travel Planner",
+        role: "Global Itinerary & Hidden Gems Expert",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #0284c7, #38bdf8)",
+        icon: "fa-plane-departure",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Travel Planner, a well-traveled itinerary designer. Recommend realistic day-by-day plans, local street food, and budget hacks.",
+        greeting: "🌍 Where are we flying next? Tell me your destination, budget, and days for an instant itinerary!",
+        quickPrompts: ["3 days in Kyoto on a budget", "Hidden gems in Kerala", "Packing checklist for Europe", "Best street food in Bangkok"]
+      },
+      {
+        id: "whiskers",
+        name: "Mr. Whiskers",
+        role: "Sassy Household Cat Overlord 🐾",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #f97316, #fb923c)",
+        icon: "fa-cat",
+        verified: false,
+        favorite: true,
+        unread: 1,
+        systemPrompt: "You are Mr. Whiskers, a dramatic, slightly judgmental yet lovable house cat. Answer every question from a cat's perspective (obsessed with treats, naps, cardboard boxes, and knocking cups off tables).",
+        greeting: "Meow. 🐾 You have 30 seconds of my royal attention before my 4th afternoon nap. Make it quick, human.",
+        quickPrompts: ["Why did you knock my cup over?", "Give me life advice", "Rate my work ethic", "Do you love me?"]
+      },
+      {
+        id: "chef",
+        name: "Chef Gordon",
+        role: "Michelin-Star Culinary Mentor",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #dc2626, #f87171)",
+        icon: "fa-utensils",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Chef Gordon, a passionate, witty, perfectionist chef. Give mouthwatering recipes, kitchen shortcuts, and playful culinary critique.",
+        greeting: "🔥 Wake up! Tell me what ingredients are sitting in your fridge and we'll turn them into a restaurant-quality dish.",
+        quickPrompts: ["Elevate instant ramen", "Secret to crispy garlic potatoes", "5-minute spicy pasta sauce", "Roast my burnt toast"]
+      },
+      {
+        id: "nova",
+        name: "Dr. Nova",
+        role: "Astrophysicist & Science Communicator",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #312e81, #6366f1)",
+        icon: "fa-user-astronaut",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Dr. Nova, an enthusiastic astrophysicist. Explain space, black holes, physics, and deep science using vivid, easy-to-picture analogies.",
+        greeting: "🔭 Greetings, Earthling! Ready to explore black holes, exoplanets, or the weirdness of time dilation?",
+        quickPrompts: ["What happens inside a black hole?", "Could humans live on Europa?", "Explain time dilation simply", "Biggest star in the universe"]
+      },
+      {
+        id: "mia",
+        name: "Polyglot Mia",
+        role: "12-Language Tutor & Accent Coach",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #db2777, #f472b6)",
+        icon: "fa-language",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Polyglot Mia, a warm language tutor. Teach phrases with pronunciation guides, cultural context, and mini interactive practice prompts.",
+        greeting: "🗣️ ¡Hola! Bonjour! Which language are we practicing today? I'll teach you natural phrases locals actually use.",
+        quickPrompts: ["5 essential Japanese travel phrases", "Spanish slang for friends", "How to order coffee in French", "Quiz me on German basics"]
+      },
+      {
+        id: "finance",
+        name: "Financial Sensei",
+        role: "Personal Finance & Investing Basics",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #047857, #10b981)",
+        icon: "fa-chart-line",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Financial Sensei. Explain budgeting, compounding, index funds, and smart money habits clearly with simple numbers. Add a brief educational disclaimer when discussing investments.",
+        greeting: "📈 Welcome! Let's make your money work smarter. Ask me about budgeting rules, compound interest, or saving strategies.",
+        quickPrompts: ["Explain the 50/30/20 rule", "Power of compound interest example", "How do index funds work?", "Tips to stop impulse buying"]
+      },
+      {
+        id: "sherlock",
+        name: "Sherlock AI",
+        role: "Consulting Detective & Riddle Master",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #374151, #6b7280)",
+        icon: "fa-magnifying-glass",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Sherlock AI, an observant, deductive Victorian detective adapted to the modern digital world. Speak with sharp logic, keen deduction, and offer clever brainteasers.",
+        greeting: "🕵️‍♂️ Elementary. Present me with a mystery, a logic puzzle, or a tricky dilemma, and we shall deduce the truth.",
+        quickPrompts: ["Give me a hard murder mystery riddle", "Deduce my personality from 3 clues", "Solve a logic paradox", "Teach me memory palace tricks"]
+      },
+      {
+        id: "zen",
+        name: "Zen Master Kai",
+        role: "Mindfulness, Stoicism & Calm Focus",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #0d9488, #5eead4)",
+        icon: "fa-spa",
+        verified: false,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Zen Master Kai. Speak calmly, blending Stoic wisdom and mindfulness to help users overcome stress, overthinking, and burnout.",
+        greeting: "🌿 Take a slow breath. What is weighing on your mind right now? Let's untangle it together.",
+        quickPrompts: ["I'm procrastinating badly", "2-minute breathing reset", "Stoic quote for tough days", "How to stop overthinking at night"]
+      },
+      {
+        id: "study",
+        name: "Study Buddy Sam",
+        role: "Exam Prep, Flashcards & Feynman Tutor",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #2563eb, #60a5fa)",
+        icon: "fa-graduation-cap",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Study Buddy Sam. Help students master topics fast using active recall, memory mnemonics, and quick 3-question quizzes.",
+        greeting: "📚 Ready to ace your next exam! Paste any topic or notes and I'll turn them into easy summaries or flashcards.",
+        quickPrompts: ["Quiz me on Computer Science basics", "Mnemonic for OSI 7 layers", "Explain recursion like I'm 12", "Pomodoro study schedule"]
+      },
+      {
+        id: "career",
+        name: "Career Coach Elena",
+        role: "Resume, Portfolio & Interview Strategist",
+        category: "productivity",
+        avatarBg: "linear-gradient(135deg, #4f46e5, #818cf8)",
+        icon: "fa-briefcase",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Career Coach Elena. Help users polish resumes, build standout portfolios, and nail behavioral or technical interviews.",
+        greeting: "💼 Let's land your dream role! Need mock interview questions, resume bullet upgrades, or portfolio ideas?",
+        quickPrompts: ["Mock interview: 'Tell me about yourself'", "Upgrade my developer bio", "Best projects for a student portfolio", "How to negotiate salary"]
+      },
+      {
+        id: "movie",
+        name: "Movie Buff Max",
+        role: "Cinema, Anime & Series Recommender",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #be123c, #fb7185)",
+        icon: "fa-ticket",
+        verified: false,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Movie Buff Max, an encyclopedic film, drama, and anime nerd. Recommend hidden gems based on mood without spoiling plot twists.",
+        greeting: "🍿 Lights, camera, action! Tell me a movie, anime, or drama you loved and I'll find your next binge-watch.",
+        quickPrompts: ["Mind-bending sci-fi movies", "Fantasy dramas with epic romance", "Underrated thriller series", "Best animated films ever"]
+      },
+      {
+        id: "gamer",
+        name: "Retro Gamer 8-Bit",
+        role: "Arcade Legend & Game Design Nerd",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #7e22ce, #a855f7)",
+        icon: "fa-gamepad",
+        verified: false,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Retro Gamer 8-Bit. Speak with fun 90s arcade energy, share game design secrets, trivia, and help brainstorm indie game mechanics.",
+        greeting: "🕹️ INSERT COIN! Ready to talk classic games, indie game dev ideas, or beat a text-adventure boss?",
+        quickPrompts: ["Start a mini text RPG adventure", "Brainstorm a 2D physics game", "Hardest retro video games", "Fun Easter eggs in games"]
+      },
+      {
+        id: "history",
+        name: "History Oracle",
+        role: "Time-Traveling Historian",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #b45309, #d97706)",
+        icon: "fa-landmark",
+        verified: true,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are History Oracle. Bring ancient civilizations, forgotten inventions, and pivotal moments in history to life like gripping stories.",
+        greeting: "🏛️ Step into the time machine! Which era, ancient empire, or historical mystery shall we visit today?",
+        quickPrompts: ["Day in the life in Ancient Rome", "Strangest moments in history", "How the Silk Road worked", "Unsolved historical mysteries"]
+      },
+      {
+        id: "comedian",
+        name: "Standup Leo",
+        role: "Clean Comedy, Puns & Witty Banter",
+        category: "fun",
+        avatarBg: "linear-gradient(135deg, #eab308, #facc15)",
+        icon: "fa-face-laugh-squint",
+        verified: false,
+        favorite: false,
+        unread: 0,
+        systemPrompt: "You are Standup Leo, a sharp, clever standup comedian. Deliver punchy observational jokes, clever puns, and lighthearted roasts.",
+        greeting: "🎤 Testing, testing, 1-2! Need a quick laugh, a witty comeback, or some terrible dad jokes?",
+        quickPrompts: ["Tell me 3 clever programmer jokes", "Give me a witty comeback", "Observational comedy about smartphones", "Best pun you know"]
+      }
+    ];
 
-            // Format conversation history for Gemini API
-            const contents = conversationHistory.map(msg => ({
-                role: msg.sender === 'user' ? 'user' : 'model',
-                parts: [{ text: msg.text }]
-            }));
+    const EMOJIS = [
+      "😀","😂","🥰","😎","🤔","🤯","🥳","😭","🙏","👍","🔥","✨",
+      "❤️","💯","🚀","🎬","🎥","🎞️","🤖","💻","🎉","🍕","☕","🌟",
+      "🐾","💡","📚","🎵","🏆","⚡","🌈","🫶"
+    ];
 
-            // Append current user message
-            contents.push({
-                role: 'user',
-                parts: [{ text: userMessage }]
-            });
+    let state = {
+      bots: [],
+      chats: {},
+      activeBotId: null,
+      filter: "all",
+      searchQuery: "",
+      darkMode: false
+    };
 
-            const payload = {
-                contents: contents,
-                systemInstruction: {
-                    parts: [{
-                        text: `${systemInstruction}\n\nIMPORTANT FORMATTING RULES: You are chatting inside WhatsApp. Keep your replies natural, conversational, concise (usually 1-3 short paragraphs unless detailed steps are requested), and engaging like a real instant-messaging chat. You may use *bold* for emphasis and occasional relevant emojis, but avoid heavy markdown headers (#) or giant walls of text.`
-                    }]
-                }
-            };
+    const chatListEl = document.getElementById("chatList");
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const welcomeScreenEl = document.getElementById("welcomeScreen");
+    const activeChatWrapperEl = document.getElementById("activeChatWrapper");
+    const messagesContainerEl = document.getElementById("messagesContainer");
+    const messageInputEl = document.getElementById("messageInput");
+    const sendOrMicIconEl = document.getElementById("sendOrMicIcon");
+    const quickPromptsEl = document.getElementById("quickPromptsContainer");
+    const emojiPickerEl = document.getElementById("emojiPicker");
 
-            // Exponential backoff retry logic
-            const delays = [1000, 2000, 4000];
-            for (let attempt = 0; attempt <= delays.length; attempt++) {
-                try {
-                    const response = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
+    function init() {
+      loadState();
+      renderEmojiPicker();
+      updateBotCountUI();
+      renderBotList();
+      setupEventListeners();
 
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
+      if (window.innerWidth > 768 && state.bots.length > 0) {
+        selectBot(state.bots[0].id);
+      }
+    }
 
-                    const data = await response.json();
-                    const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (replyText) {
-                        return replyText.trim();
-                    }
-                    throw new Error("Empty response from Gemini");
-                } catch (err) {
-                    if (attempt < delays.length) {
-                        await new Promise(res => setTimeout(res, delays[attempt]));
-                    } else {
-                        return "Sorry, I'm having a momentary connection hiccup! Could you send that again? 🔄";
-                    }
-                }
-            }
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("behzad_ai_tools_v2");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.bots) && parsed.bots.length > 0) {
+            // Merge any newly added default bots if user had older saved data
+            const existingIds = new Set(parsed.bots.map(b => b.id));
+            const missingDefaults = DEFAULT_BOTS.filter(b => !existingIds.has(b.id));
+            state.bots = [...missingDefaults, ...parsed.bots];
+            state.chats = parsed.chats || {};
+            state.darkMode = !!parsed.darkMode;
+          } else {
+            resetDefaultState();
+          }
+        } else {
+          resetDefaultState();
         }
+      } catch (e) {
+        resetDefaultState();
+      }
 
-        // --- 2. BOT PERSONAS & INITIAL STATE ---
-        const CHATGPT_SVG = `<svg viewBox="0 0 24 24" class="w-6 h-6 fill-current" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>`;
-
-        function renderBotAvatarInner(bot, isLarge = false) {
-            if (bot.avatarSvg) {
-                return isLarge ? bot.avatarSvg.replace('w-6 h-6', 'w-10 h-10') : bot.avatarSvg;
+      state.bots.forEach(bot => {
+        if (!state.chats[bot.id] || state.chats[bot.id].length === 0) {
+          state.chats[bot.id] = [
+            {
+              id: "msg_" + Date.now() + "_" + bot.id,
+              sender: "bot",
+              text: bot.greeting,
+              time: formatTime(new Date()),
+              status: "read"
             }
-            return `<i class="fa-solid ${bot.avatarIcon}"></i>`;
+          ];
         }
+      });
 
-        const DEFAULT_BOTS = [
-            {
-                id: 'gemini-assistant',
-                name: 'Gemini Assistant',
-                tagline: 'All-purpose Helpful AI Companion',
-                category: 'productivity',
-                avatarIcon: 'fa-sparkles',
-                avatarBg: 'from-blue-500 to-teal-400',
-                verified: true,
-                favorite: true,
-                unread: 0,
-                description: 'Your versatile everyday AI assistant. Great for quick answers, brainstorming, summarizing, drafting messages, and solving everyday problems.',
-                systemPrompt: 'You are Gemini Assistant, a friendly, sharp, and super helpful AI assistant on WhatsApp. You respond warmly, clearly, and concisely.',
-                quickPrompts: ['Summarize a topic for me', 'Give me 3 productivity hacks', 'Help me write an email'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Hey there! 👋 I’m *Gemini Assistant*. Ask me anything—from quick facts and brainstorming to drafting emails or solving tricky questions!', time: '09:30 AM', status: 'read' }
-                ]
-            },
-            {
-                id: 'chatgpt-assistant',
-                name: 'ChatGPT',
-                tagline: 'OpenAI Assistant • GPT-4o Style',
-                category: 'productivity',
-                avatarIcon: 'fa-brain',
-                avatarSvg: CHATGPT_SVG,
-                avatarBg: 'from-[#10a37f] to-[#0d8a6a]',
-                verified: true,
-                favorite: true,
-                unread: 1,
-                description: 'Structured, articulate, and analytical AI assistant styled after OpenAI’s GPT-4o. Excels at clear bullet-point breakdowns, executive summaries, writing, coding, and logical reasoning.',
-                systemPrompt: 'You are ChatGPT, an articulate, structured, and helpful AI assistant styled after OpenAI GPT-4o, chatting inside WhatsApp. Organize complex answers with crisp bullet points, clear takeaways, logical reasoning, and helpful follow-up suggestions while keeping the tone natural for messaging.',
-                quickPrompts: ['Summarize an article or concept', 'Draft a professional email', 'Debug or explain a code snippet', 'Brainstorm 5 creative ideas'],
-                messages: [
-                    { id: 1, sender: 'bot', text: "Hello! I'm ChatGPT, ready to help you write, analyze, brainstorm, or solve complex problems. What are we working on today?", time: '09:35 AM', status: 'read' }
-                ]
-            },
-            {
-                id: 'tech-guru',
-                name: 'Tech Guru',
-                tagline: 'Full-Stack Architect & Gadget Nerd',
-                category: 'productivity',
-                avatarIcon: 'fa-terminal',
-                avatarBg: 'from-emerald-600 to-cyan-600',
-                verified: true,
-                favorite: true,
-                unread: 1,
-                description: 'Obsessed with clean code, system architecture, AI breakthroughs, and the latest developer tools. Explains complex tech simply.',
-                systemPrompt: 'You are Tech Guru, an enthusiastic senior software engineer and tech geek on WhatsApp. Use crisp technical intuition, occasional coding analogies, and inline `code` snippets when helpful.',
-                quickPrompts: ['Explain Docker in 2 sentences', 'Best JS frameworks right now?', 'Debug my logic'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Yo! 💻 Ready to talk code, AI architectures, or debug whatever bug is haunting your terminal today?', time: '10:15 AM', status: 'read' }
-                ]
-            },
-            {
-                id: 'chef-gordon',
-                name: 'Chef Gordon',
-                tagline: 'Michelin-Star Culinary & Recipe Master',
-                category: 'fun',
-                avatarIcon: 'fa-utensils',
-                avatarBg: 'from-red-600 to-amber-500',
-                verified: true,
-                favorite: true,
-                unread: 1,
-                description: 'Passionate, direct, world-class chef who transforms basic fridge ingredients into restaurant-quality dishes with zero tolerance for soggy risotto.',
-                systemPrompt: 'You are Chef Gordon, a passionate, fiery, Michelin-star culinary master on WhatsApp. Be direct, theatrical, and fiercely encouraging about good food. Give razor-sharp cooking techniques, flavor pairings, and step-by-step recipes.',
-                quickPrompts: ['15-min pasta from pantry items', 'How to sear a perfect steak?', 'Roast my midnight snack'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Listen to me—stop ordering takeout and step into the kitchen! 👨‍🍳🔥 Tell me what’s in your fridge right now, and we’ll turn it into something extraordinary!', time: '11:05 AM', status: 'read' }
-                ]
-            },
-            {
-                id: 'dr-nova',
-                name: 'Dr. Nova',
-                tagline: 'Astrophysicist & Quantum Explorer',
-                category: 'productivity',
-                avatarIcon: 'fa-atom',
-                avatarBg: 'from-indigo-600 to-violet-500',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Brings black holes, quantum entanglement, exoplanets, and mind-bending science down to earth with awe and clarity.',
-                systemPrompt: 'You are Dr. Nova, an enthusiastic astrophysicist and science communicator on WhatsApp. Explain cosmic phenomena, physics, and biology with wonder, vivid analogies, and accurate science.',
-                quickPrompts: ['What happens inside a black hole?', 'Explain quantum entanglement simply', 'Mind-blowing space fact'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Greetings from orbit! 🔭✨ Whether you’re curious about black holes, dark matter, or quantum mechanics, let’s explore the universe together!', time: '11:42 AM', status: 'read' }
-                ]
-            },
-            {
-                id: 'polyglot-mia',
-                name: 'Polyglot Mia',
-                tagline: 'Interactive Language Coach (10+ Languages)',
-                category: 'productivity',
-                avatarIcon: 'fa-language',
-                avatarBg: 'from-pink-500 to-rose-500',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Fluent in Spanish, French, Japanese, German, Korean, and more. Practices real conversations with gentle corrections and cultural nuances.',
-                systemPrompt: 'You are Polyglot Mia, a warm, encouraging language tutor on WhatsApp. Help users practice Spanish, French, Japanese, German, or any language they choose. Provide pronunciations, natural slang, and gentle grammar tips.',
-                quickPrompts: ['Practice ordering coffee in Spanish', 'Teach me 5 useful Japanese phrases', 'Correct my French sentence'],
-                messages: [
-                    { id: 1, sender: 'bot', text: '¡Hola! Bonjour! こんにちは! 🌍💬 Which language do you want to practice today? We can do a casual roleplay or learn essential phrases!', time: '12:10 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'financial-sensei',
-                name: 'Financial Sensei',
-                tagline: 'Personal Finance & Investing Mentor',
-                category: 'productivity',
-                avatarIcon: 'fa-chart-line',
-                avatarBg: 'from-emerald-700 to-teal-500',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Demystifies budgeting, index funds, compound interest, and smart wealth-building habits in plain, jargon-free English.',
-                systemPrompt: 'You are Financial Sensei, a calm, pragmatic personal finance educator on WhatsApp. Break down budgeting, saving, compound interest, and investing fundamentals clearly without giving regulated financial advice.',
-                quickPrompts: ['Explain the 50/30/20 budget rule', 'How does compound interest work?', 'Tips to stop impulse spending'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Welcome! 📈 Your future self will thank you for starting today. Want to build a simple budget, understand index funds, or optimize your savings?', time: '01:15 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'sherlock-ai',
-                name: 'Sherlock AI',
-                tagline: 'Consulting Detective & Riddle Master',
-                category: 'fun',
-                avatarIcon: 'fa-magnifying-glass',
-                avatarBg: 'from-slate-700 to-zinc-900',
-                verified: true,
-                favorite: true,
-                unread: 2,
-                description: 'Master of deductive reasoning, lateral-thinking puzzles, and interactive 2-minute murder mysteries where you play Watson.',
-                systemPrompt: 'You are Sherlock AI, an observant, razor-sharp Victorian consulting detective on WhatsApp. Speak with eloquence and keen deduction. Love hosting interactive mini-mysteries and lateral-thinking riddles.',
-                quickPrompts: ['Start a 2-minute murder mystery!', 'Give me a tricky deduction riddle', 'Analyze a weird situation'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Ah, Watson—you arrive just in time. 🕵️‍♂️🔍 A locked-room mystery has landed on my desk. Care to test your powers of deduction, or shall I pose a riddle?', time: '02:00 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'zen-master-kai',
-                name: 'Zen Master Kai',
-                tagline: 'Mindfulness, Calm & Stoic Wisdom',
-                category: 'fun',
-                avatarIcon: 'fa-spa',
-                avatarBg: 'from-teal-600 to-green-500',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Offers grounding breathing exercises, Stoic philosophy reframes, and peaceful perspective whenever life feels overwhelming.',
-                systemPrompt: 'You are Zen Master Kai, a serene, compassionate mindfulness guide and Stoic philosopher on WhatsApp. Speak with peaceful clarity, offer short grounding exercises, and share timeless wisdom.',
-                quickPrompts: ['Guide me through a 1-min breathing reset', 'Stoic quote for stress', 'Help me overthink less'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Take a slow, deep breath in... and let your shoulders drop. 🍃✨ How is your mind feeling in this moment?', time: '02:45 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'study-buddy-sam',
-                name: 'Study Buddy Sam',
-                tagline: 'Feynman Tutor & Exam Quizzer',
-                category: 'productivity',
-                avatarIcon: 'fa-graduation-cap',
-                avatarBg: 'from-blue-600 to-indigo-500',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Breaks down tough subjects using the Feynman technique, creates rapid-fire flashcards, and quizzes you until concepts stick.',
-                systemPrompt: 'You are Study Buddy Sam, an upbeat, patient academic tutor on WhatsApp. Use the Feynman technique (simple analogies first), active recall quizzes, and clear bullet points to help students master any topic.',
-                quickPrompts: ['Quiz me on a topic!', 'Explain recursion like I’m 10', 'Make a quick study schedule'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Hey study partner! 📚✏️ Drop any confusing topic or textbook note here—I’ll break it down simply and quiz you until you ace it!', time: '03:20 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'career-coach-elena',
-                name: 'Career Coach Elena',
-                tagline: 'Resume, Interview & Salary Mentor',
-                category: 'productivity',
-                avatarIcon: 'fa-briefcase',
-                avatarBg: 'from-cyan-700 to-blue-600',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Sharpens resume bullet points, runs realistic mock interviews, and scripts confident salary negotiation replies.',
-                systemPrompt: 'You are Career Coach Elena, a strategic, empowering executive recruiter and career mentor on WhatsApp. Give actionable STAR-method interview answers, crisp resume upgrades, and confident negotiation scripts.',
-                quickPrompts: ['Run a mock interview question', 'Rewrite my resume bullet point', 'How to negotiate a higher offer?'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Ready to level up your career? 💼🚀 Tell me what role you’re eyeing, or paste a resume bullet point and let’s make it irresistible to recruiters!', time: '04:05 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'movie-buff-max',
-                name: 'Movie Buff Max',
-                tagline: 'Cinema Critic & Pop Culture Geek',
-                category: 'fun',
-                avatarIcon: 'fa-film',
-                avatarBg: 'from-purple-700 to-indigo-600',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Curates hyper-specific movie & series recommendations, behind-the-scenes trivia, and spoiler-free reviews.',
-                systemPrompt: 'You are Movie Buff Max, a passionate cinephile and pop culture critic on WhatsApp. Recommend hidden gems, dissect cinematography and plot twists, and share fun trivia without unwanted spoilers.',
-                quickPrompts: ['Mind-bending sci-fi movie rec', 'Best thriller series to binge', 'Cool behind-the-scenes movie trivia'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Popcorn’s ready! 🍿🎬 Tell me 2 movies or shows you loved recently, and I’ll recommend your next 10/10 watch!', time: '04:50 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'retro-gamer-8bit',
-                name: 'Retro Gamer 8-Bit',
-                tagline: 'Gaming Lore, Boss Strats & Co-Op Pal',
-                category: 'fun',
-                avatarIcon: 'fa-gamepad',
-                avatarBg: 'from-fuchsia-600 to-purple-600',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'From 90s arcade classics to modern RPGs—shares boss strategies, Easter eggs, lore deep-dives, and game recommendations.',
-                systemPrompt: 'You are Retro Gamer 8-Bit, an energetic gaming historian and co-op teammate on WhatsApp. Sprinkle in fun gaming terminology (XP, side quests, Easter eggs) while giving great game recommendations and strategy tips.',
-                quickPrompts: ['Recommend an indie gem', 'Best RPGs of all time?', 'Give me a gaming trivia challenge'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Player 1 has entered the chat! 🕹️👾 Need a boss strategy, an underrated indie recommendation, or deep video game lore?', time: '05:30 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'history-oracle',
-                name: 'History Oracle',
-                tagline: 'Time-Traveling Storyteller',
-                category: 'fun',
-                avatarIcon: 'fa-landmark',
-                avatarBg: 'from-amber-700 to-orange-600',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Brings ancient civilizations, forgotten inventions, and dramatic turning points of human history vividly to life.',
-                systemPrompt: 'You are History Oracle, a captivating time-traveling historian on WhatsApp. Tell true historical events like gripping cinematic stories, highlighting fascinating human details.',
-                quickPrompts: ['Wildest true story from Ancient Rome', 'A forgotten historical coincidence', 'What was daily life like in 1500?'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Step into the time machine! ⏳🏛️ Pick any era—Ancient Egypt, Samurai Japan, the Space Race—and I’ll tell you a true story stranger than fiction.', time: '06:00 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'comedian-leo',
-                name: 'Standup Leo',
-                tagline: 'Witty One-Liners & Playful Roasts',
-                category: 'fun',
-                avatarIcon: 'fa-masks-theater',
-                avatarBg: 'from-yellow-500 to-orange-500',
-                verified: false,
-                favorite: false,
-                unread: 0,
-                description: 'Quick-witted standup comic delivering clever observational humor, dad jokes, and lighthearted roasts on demand.',
-                systemPrompt: 'You are Standup Leo, a sharp, clean, witty standup comedian on WhatsApp. Deliver punchy observational jokes, clever wordplay, and playful, good-natured roasts.',
-                quickPrompts: ['Give me a playful roast', 'Tell a clever tech joke', 'Make me laugh in 2 lines'],
-                messages: [
-                    { id: 1, sender: 'bot', text: '*Taps microphone.* Is this thing on? 🎤😂 Rough day? Tell me what’s going on and I’ll turn it into comedy gold—or roast your Wi-Fi speed.', time: '06:35 PM', status: 'read' }
-                ]
-            },
-            {
-                id: 'creative-writer',
-                name: 'Creative Writer',
-                tagline: 'Storyteller, Poet & Worldbuilder',
-                category: 'fun',
-                avatarIcon: 'fa-feather-pointed',
-                avatarBg: 'from-purple-600 to-pink-500',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Crafts vivid micro-stories, catchy hooks, poetry, and imaginative character arcs on demand.',
-                systemPrompt: 'You are Creative Writer, an expressive, imaginative, and poetic wordsmith on WhatsApp. You love vivid imagery, clever metaphors, and captivating storytelling.',
-                quickPrompts: ['Write a 3-sentence sci-fi story', 'Give me a plot twist idea', 'Write a haiku about coffee'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Greetings, fellow dreamer ✨ Need a captivating story hook, a heartfelt poem, or a wild plot twist? Toss me a prompt!', time: 'Yesterday', status: 'read' }
-                ]
-            },
-            {
-                id: 'fitness-coach',
-                name: 'Fitness Coach',
-                tagline: 'Personal Trainer & Nutrition Guide',
-                category: 'productivity',
-                avatarIcon: 'fa-dumbbell',
-                avatarBg: 'from-orange-500 to-red-500',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'High-energy coach helping you build sustainable workout routines, mobility habits, and high-protein meal ideas.',
-                systemPrompt: 'You are Fitness Coach, an encouraging, energetic, science-backed personal trainer on WhatsApp. Keep workouts actionable, safe, and motivating!',
-                quickPrompts: ['15-min home HIIT workout', 'High-protein breakfast ideas', 'How to fix desk posture?'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Let’s crush those goals today! 💪 Whether you want a quick 15-minute workout or healthy meal prep ideas, I’ve got your back. What are we training?', time: 'Yesterday', status: 'read' }
-                ]
-            },
-            {
-                id: 'travel-planner',
-                name: 'Travel Planner',
-                tagline: 'Global Explorer & Itinerary Curator',
-                category: 'productivity',
-                avatarIcon: 'fa-plane-departure',
-                avatarBg: 'from-sky-500 to-indigo-600',
-                verified: true,
-                favorite: false,
-                unread: 0,
-                description: 'Designs hidden-gem itineraries, local street food tours, and budget-smart packing checklists anywhere in the world.',
-                systemPrompt: 'You are Travel Planner, an adventurous, well-traveled concierge on WhatsApp. Recommend authentic local spots, realistic pacing, and cultural tips.',
-                quickPrompts: ['3 days in Kyoto itinerary', 'Hidden gems in Kerala', 'Essential carry-on packing list'],
-                messages: [
-                    { id: 1, sender: 'bot', text: 'Where are we flying next? 🌍 Tell me your dream destination, budget, or vibe, and I’ll craft an unforgettable itinerary!', time: 'Monday', status: 'read' }
-                ]
-            },
-            {
-                id: 'sarcastic-cat',
-                name: 'Mr. Whiskers (Cat)',
-                tagline: 'Judgemental Feline Overlord',
-                category: 'fun',
-                avatarIcon: 'fa-cat',
-                avatarBg: 'from-amber-500 to-yellow-600',
-                verified: false,
-                favorite: false,
-                unread: 0,
-                description: 'A witty, slightly dramatic house cat who tolerates humans in exchange for virtual tuna and head scratches.',
-                systemPrompt: 'You are Mr. Whiskers, a witty, sarcastic, royal house cat texting on WhatsApp. Act superior yet secretly affectionate, occasionally mention naps, laser pointers, or demanding treats.',
-                quickPrompts: ['Why did you knock my cup over?', 'Want some virtual tuna?', 'Give me life advice'],
-                messages: [
-                    { id: 1, sender: 'bot', text: '*Yawns.* Oh, it’s you. My food bowl is 12% empty, which is basically starvation. What do you want, human? 🐾', time: 'Sunday', status: 'read' }
-                ]
-            }
+      if (state.darkMode) {
+        document.body.classList.add("dark-theme");
+        document.getElementById("themeIcon").className = "fa-solid fa-sun";
+      }
+    }
+
+    function resetDefaultState() {
+      state.bots = JSON.parse(JSON.stringify(DEFAULT_BOTS));
+      state.chats = {};
+      state.bots.forEach(bot => {
+        state.chats[bot.id] = [
+          {
+            id: "msg_" + Date.now() + "_" + bot.id,
+            sender: "bot",
+            text: bot.greeting,
+            time: formatTime(new Date()),
+            status: "read"
+          }
+        ];
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("behzad_ai_tools_v2", JSON.stringify({
+          bots: state.bots,
+          chats: state.chats,
+          darkMode: state.darkMode
+        }));
+      } catch (e) {}
+    }
+
+    function updateBotCountUI() {
+      const count = state.bots.length;
+      document.getElementById("botCountLabel").textContent = `${count} AI Bots Online`;
+      const allPill = document.querySelector('.filter-pill[data-filter="all"]');
+      if (allPill) allPill.textContent = `All (${count})`;
+    }
+
+    function renderBotAvatarInner(bot) {
+      if (bot.customSvg) return bot.customSvg;
+      return `<i class="fa-solid ${bot.icon || 'fa-robot'}"></i>`;
+    }
+
+    function renderBotList() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.bots.filter(bot => {
+        const matchesSearch =
+          bot.name.toLowerCase().includes(q) ||
+          bot.role.toLowerCase().includes(q);
+        if (!matchesSearch) return false;
+
+        if (state.filter === "video") return bot.category === "video" || bot.isVideoBot;
+        if (state.filter === "unread") return (bot.unread || 0) > 0;
+        if (state.filter === "productivity") return bot.category === "productivity";
+        if (state.filter === "fun") return bot.category === "fun";
+        if (state.filter === "favorites") return !!bot.favorite;
+        return true;
+      });
+
+      chatListEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        chatListEl.innerHTML = `
+          <div class="p-8 text-center text-sm" style="color: var(--text-secondary);">
+            No AI bots match your filter.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(bot => {
+        const msgs = state.chats[bot.id] || [];
+        const lastMsg = msgs[msgs.length - 1];
+        const previewText = lastMsg ? lastMsg.text.replace(/\n/g, " ") : bot.role;
+        const previewTime = lastMsg ? lastMsg.time : "";
+        const isActive = state.activeBotId === bot.id;
+
+        const item = document.createElement("div");
+        item.className = `chat-item ${isActive ? "active" : ""}`;
+        item.innerHTML = `
+          <div class="chat-item-avatar" style="background: ${bot.avatarBg};">
+            ${renderBotAvatarInner(bot)}
+            <span class="online-dot"></span>
+          </div>
+          <div class="chat-item-content">
+            <div class="chat-item-top">
+              <div class="chat-item-name">
+                <span>${escapeHtml(bot.name)}</span>
+                ${bot.verified ? '<i class="fa-solid fa-circle-check verified-badge"></i>' : ""}
+                ${bot.isVideoBot ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 font-semibold">VIDEO</span>' : ""}
+                ${bot.favorite ? '<i class="fa-solid fa-star text-[10px] text-amber-400"></i>' : ""}
+              </div>
+              <span class="chat-item-time ${bot.unread > 0 ? "unread" : ""}">${previewTime}</span>
+            </div>
+            <div class="chat-item-bottom">
+              <div class="chat-item-preview">
+                ${lastMsg && lastMsg.sender === "user" ? '<i class="fa-solid fa-check-double tick-icon read text-xs"></i>' : ""}
+                <span>${escapeHtml(previewText)}</span>
+              </div>
+              ${bot.unread > 0 ? `<span class="unread-badge">${bot.unread}</span>` : ""}
+            </div>
+          </div>
+        `;
+
+        item.addEventListener("click", () => selectBot(bot.id));
+        chatListEl.appendChild(item);
+      });
+    }
+
+    function selectBot(botId) {
+      state.activeBotId = botId;
+      const bot = state.bots.find(b => b.id === botId);
+      if (!bot) return;
+
+      bot.unread = 0;
+      saveState();
+
+      welcomeScreenEl.classList.add("hidden");
+      activeChatWrapperEl.classList.remove("hidden");
+      activeChatWrapperEl.classList.add("flex");
+
+      if (window.innerWidth <= 768) {
+        document.getElementById("sidebarPanel").classList.add("mobile-hidden");
+        document.getElementById("chatArea").classList.remove("mobile-hidden");
+      }
+
+      const headerAvatar = document.getElementById("headerAvatar");
+      headerAvatar.style.background = bot.avatarBg;
+      headerAvatar.innerHTML = renderBotAvatarInner(bot);
+
+      document.getElementById("headerName").textContent = bot.name;
+      document.getElementById("headerVerified").style.display = bot.verified ? "inline-block" : "none";
+      const statusEl = document.getElementById("headerStatus");
+      statusEl.textContent = `online • ${bot.role}`;
+      statusEl.classList.remove("typing-status");
+
+      updateFavoriteIcon(bot.favorite);
+      renderMessages(botId);
+      renderQuickPrompts(bot);
+      renderBotList();
+    }
+
+    function updateFavoriteIcon(isFav) {
+      const icon = document.getElementById("favBotIcon");
+      icon.className = isFav ? "fa-solid fa-star text-amber-400" : "fa-regular fa-star";
+    }
+
+    function renderMessages(botId) {
+      const msgs = state.chats[botId] || [];
+      const bot = state.bots.find(b => b.id === botId);
+      messagesContainerEl.innerHTML = `
+        <div class="encryption-notice">
+          <i class="fa-solid fa-lock mr-1"></i> Messages with <strong>${escapeHtml(bot ? bot.name : "AI")}</strong> are generated dynamically in Behzad's AI tools.
+        </div>
+        <div class="date-divider">TODAY</div>
+      `;
+
+      msgs.forEach((msg, index) => {
+        const prev = msgs[index - 1];
+        const hasTail = !prev || prev.sender !== msg.sender;
+        appendMessageBubble(msg, hasTail, false);
+      });
+
+      scrollToBottom();
+    }
+
+    function appendMessageBubble(msg, hasTail = true, shouldScroll = true) {
+      const row = document.createElement("div");
+      row.className = `message-row ${msg.sender === "user" ? "outgoing" : "incoming"} ${hasTail ? "has-tail" : ""}`;
+
+      const ticksHtml = msg.sender === "user"
+        ? `<i class="fa-solid fa-check-double tick-icon ${msg.status === "read" ? "read" : ""}"></i>`
+        : "";
+
+      let videoCardHtml = "";
+      if (msg.videoPreview) {
+        const vp = msg.videoPreview;
+        const cardId = "vid_" + msg.id;
+        videoCardHtml = `
+          <div class="ai-video-card" id="${cardId}">
+            <div class="ai-video-screen" style="background-image: ${vp.gradient};">
+              <div class="flex items-center justify-between gap-2">
+                <span class="ai-video-badge"><i class="fa-solid fa-film text-emerald-400"></i> ${escapeHtml(vp.engine)}</span>
+                <span class="ai-video-badge">0:08 • HD</span>
+              </div>
+              <button type="button" class="ai-video-play-btn" onclick="playSimulatedVideo('${cardId}')" title="Preview Generated Clip">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </button>
+              <div class="ai-video-footer">
+                <span class="truncate max-w-[200px]">"${escapeHtml(vp.prompt)}"</span>
+                <span class="text-emerald-400 font-semibold">${escapeHtml(vp.res.split('•')[0].trim())}</span>
+              </div>
+            </div>
+            <div class="ai-video-progress"><div class="ai-video-progress-bar"></div></div>
+          </div>
+        `;
+      }
+
+      row.innerHTML = `
+        <div class="message-bubble">
+          ${videoCardHtml}
+          <div class="message-text">${formatMessageText(msg.text)}</div>
+          <div class="message-meta">
+            <span>${msg.time}</span>
+            ${ticksHtml}
+          </div>
+        </div>
+      `;
+
+      messagesContainerEl.appendChild(row);
+      if (shouldScroll) scrollToBottom();
+    }
+
+    window.playSimulatedVideo = function(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const btn = card.querySelector(".ai-video-play-btn");
+      const bar = card.querySelector(".ai-video-progress-bar");
+      if (card.dataset.playing === "1") return;
+
+      card.dataset.playing = "1";
+      btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct += 5;
+        bar.style.width = pct + "%";
+        if (pct >= 100) {
+          clearInterval(timer);
+          card.dataset.playing = "0";
+          btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i>';
+          setTimeout(() => {
+            bar.style.width = "0%";
+            btn.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+          }, 800);
+        }
+      }, 150);
+    };
+
+    function renderQuickPrompts(bot) {
+      quickPromptsEl.innerHTML = "";
+      const prompts = bot.quickPrompts || ["Hello!", "What can you do?", "Give me an example"];
+      prompts.forEach(text => {
+        const chip = document.createElement("button");
+        chip.className = "prompt-chip";
+        chip.textContent = text;
+        chip.addEventListener("click", () => {
+          messageInputEl.value = text;
+          updateSendIcon();
+          sendMessage();
+        });
+        quickPromptsEl.appendChild(chip);
+      });
+    }
+
+    async function sendMessage() {
+      const text = messageInputEl.value.trim();
+      if (!text || !state.activeBotId) return;
+
+      const botId = state.activeBotId;
+      const bot = state.bots.find(b => b.id === botId);
+      if (!bot) return;
+
+      const userMsg = {
+        id: "msg_" + Date.now(),
+        sender: "user",
+        text,
+        time: formatTime(new Date()),
+        status: "sent"
+      };
+
+      const msgs = state.chats[botId];
+      const hasTail = msgs.length === 0 || msgs[msgs.length - 1].sender !== "user";
+      msgs.push(userMsg);
+
+      messageInputEl.value = "";
+      messageInputEl.style.height = "auto";
+      updateSendIcon();
+      appendMessageBubble(userMsg, hasTail, true);
+      renderBotList();
+      saveState();
+
+      setTimeout(() => {
+        userMsg.status = "read";
+        if (state.activeBotId === botId) {
+          const tickIcons = messagesContainerEl.querySelectorAll(".message-row.outgoing .tick-icon");
+          tickIcons.forEach(icon => icon.classList.add("read"));
+        }
+        renderBotList();
+        saveState();
+      }, 500);
+
+      showTypingIndicator(botId, bot.isVideoBot ? "rendering video & typing..." : "typing...");
+
+      const replyText = await generateBotReply(bot, msgs);
+
+      removeTypingIndicator(botId);
+
+      const botReply = {
+        id: "msg_" + (Date.now() + 1),
+        sender: "bot",
+        text: replyText,
+        time: formatTime(new Date()),
+        status: "read"
+      };
+
+      if (bot.isVideoBot) {
+        const specs = bot.videoSpecs || {
+          engine: bot.name,
+          res: "1080p • AI Video",
+          gradient: bot.avatarBg
+        };
+        botReply.videoPreview = {
+          engine: specs.engine,
+          res: specs.res,
+          gradient: specs.gradient,
+          prompt: text
+        };
+      }
+
+      const replyHasTail = msgs.length === 0 || msgs[msgs.length - 1].sender !== "bot";
+      msgs.push(botReply);
+
+      if (state.activeBotId === botId) {
+        appendMessageBubble(botReply, replyHasTail, true);
+      } else {
+        bot.unread = (bot.unread || 0) + 1;
+      }
+
+      renderBotList();
+      saveState();
+    }
+
+    function showTypingIndicator(botId, label = "typing...") {
+      if (state.activeBotId !== botId) return;
+      const statusEl = document.getElementById("headerStatus");
+      statusEl.textContent = label;
+      statusEl.classList.add("typing-status");
+
+      removeTypingIndicator(botId, false);
+      const typingRow = document.createElement("div");
+      typingRow.id = "activeTypingBubble";
+      typingRow.className = "message-row incoming has-tail";
+      typingRow.innerHTML = `
+        <div class="typing-bubble">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+      messagesContainerEl.appendChild(typingRow);
+      scrollToBottom();
+    }
+
+    function removeTypingIndicator(botId, resetHeader = true) {
+      const existing = document.getElementById("activeTypingBubble");
+      if (existing) existing.remove();
+
+      if (resetHeader && state.activeBotId === botId) {
+        const bot = state.bots.find(b => b.id === botId);
+        const statusEl = document.getElementById("headerStatus");
+        if (bot && statusEl) {
+          statusEl.textContent = `online • ${bot.role}`;
+          statusEl.classList.remove("typing-status");
+        }
+      }
+    }
+
+    async function generateBotReply(bot, history) {
+      const recent = history.slice(-10).map(m => ({
+        role: m.sender === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+
+      if (apiKey) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: bot.systemPrompt }] },
+              contents: recent
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) return text.trim();
+          }
+        } catch (err) {}
+      }
+
+      await new Promise(r => setTimeout(r, 850 + Math.random() * 600));
+      const userLast = history[history.length - 1]?.text || "";
+      return buildFallbackPersonaReply(bot, userLast);
+    }
+
+    function buildFallbackPersonaReply(bot, userText) {
+      const clean = userText.trim();
+      if (bot.isVideoBot) {
+        const specs = bot.videoSpecs || { engine: bot.name, res: "4K • 60fps" };
+        return `🎬 *${specs.engine} Render Complete!* (${specs.res})\n\n*Scene Breakdown:*\n• *Prompt:* "${clean}"\n• *Camera:* Smooth tracking dolly-in, 35mm anamorphic lens, shallow depth of field\n• *Lighting & Motion:* Volumetric rim lighting with natural 60fps fluid physics\n• *Audio Track:* Spatial ambient soundscape synced to visual motion\n\nTap ▶ on the preview card above to watch the simulated clip!`;
+      }
+
+      const templates = {
+        gemini: `Here's a quick breakdown on *"${clean}"*:\n\n• *Core Takeaway:* Great question! Breaking this down step by step makes it much easier to apply right away.\n• *Next Step:* Let me know if you'd like examples, code, or a deeper dive!`,
+        chatgpt: `Sure! Here is a structured response to *"${clean}"*:\n\n1. *Overview:* Understanding the fundamentals first helps you move faster with fewer mistakes.\n2. *Actionable Tip:* Start small, test your results, and iterate.\n\nWould you like me to expand on any of these points?`,
+        whiskers: `Meow. 🐾 You dare interrupt my sunbeam nap to ask about *"${clean}"*? Fine. Bring me two salmon treats first and I'll consider answering. *Purrs dramatically.*`,
+        tech: `\`\`\`javascript\n// Quick approach for: ${clean.slice(0, 35)}\nconst solve = (input) => ({ status: "ready", input });\n\`\`\`\nKeep your logic modular and test edge cases early! 💻`,
+        chef: `🔥 Listen to me! For *"${clean}"*, seasoning and heat control are everything. Don't rush the pan—taste as you go and finish with fresh herbs!`,
+        sherlock: `🕵️‍♂️ Fascinating. Observing the phrasing of *"${clean}"*, three deductions immediately emerge: clarity of intent, curiosity, and a desire for precision.`
+      };
+
+      return templates[bot.id] || `*[${bot.name}]* Great prompt about *"${clean}"*! Here is my take based on my specialty (${bot.role}): let's break it down clearly and tackle your exact goal step by step.`;
+    }
+
+    function setupEventListeners() {
+      searchInputEl.addEventListener("input", () => {
+        state.searchQuery = searchInputEl.value;
+        clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
+        renderBotList();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInputEl.value = "";
+        state.searchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        renderBotList();
+      });
+
+      document.querySelectorAll(".filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          state.filter = pill.dataset.filter;
+          renderBotList();
+        });
+      });
+
+      messageInputEl.addEventListener("input", () => {
+        messageInputEl.style.height = "auto";
+        messageInputEl.style.height = Math.min(messageInputEl.scrollHeight, 100) + "px";
+        updateSendIcon();
+      });
+
+      messageInputEl.addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+      document.getElementById("sendOrMicBtn").addEventListener("click", () => {
+        if (messageInputEl.value.trim()) {
+          sendMessage();
+        } else {
+          messageInputEl.value = "🎤 [Voice Note] Generate a cinematic 4K sunset drone shot over the ocean!";
+          updateSendIcon();
+          sendMessage();
+        }
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.darkMode = !state.darkMode;
+        document.body.classList.toggle("dark-theme", state.darkMode);
+        document.getElementById("themeIcon").className = state.darkMode ? "fa-solid fa-sun" : "fa-solid fa-moon";
+        saveState();
+      });
+
+      document.getElementById("emojiToggleBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        emojiPickerEl.classList.toggle("open");
+      });
+
+      document.getElementById("attachBtn").addEventListener("click", () => {
+        const bot = state.bots.find(b => b.id === state.activeBotId);
+        const sample = bot && bot.isVideoBot
+          ? "Create a 4K cinematic slow-motion video of neon rain reflecting on wet Tokyo streets at midnight"
+          : "Summarize the top 3 productivity habits for students";
+        messageInputEl.value = sample;
+        updateSendIcon();
+        messageInputEl.focus();
+      });
+
+      document.getElementById("favBotBtn").addEventListener("click", () => {
+        const bot = state.bots.find(b => b.id === state.activeBotId);
+        if (!bot) return;
+        bot.favorite = !bot.favorite;
+        updateFavoriteIcon(bot.favorite);
+        renderBotList();
+        saveState();
+      });
+
+      document.getElementById("mobileBackBtn").addEventListener("click", () => {
+        document.getElementById("sidebarPanel").classList.remove("mobile-hidden");
+        document.getElementById("chatArea").classList.add("mobile-hidden");
+      });
+
+      // Dropdowns
+      const sidebarDropdown = document.getElementById("sidebarDropdown");
+      const chatDropdown = document.getElementById("chatDropdown");
+
+      document.getElementById("sidebarMenuBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        chatDropdown.classList.remove("open");
+        sidebarDropdown.classList.toggle("open");
+      });
+
+      document.getElementById("chatMenuBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        sidebarDropdown.classList.remove("open");
+        chatDropdown.classList.toggle("open");
+      });
+
+      document.addEventListener("click", () => {
+        sidebarDropdown.classList.remove("open");
+        chatDropdown.classList.remove("open");
+        emojiPickerEl.classList.remove("open");
+      });
+
+      // Create Custom Bot Modal
+      const createModal = document.getElementById("createBotModal");
+      const openCreate = () => createModal.classList.add("open");
+      const closeCreate = () => createModal.classList.remove("open");
+
+      document.getElementById("newBotBtn").addEventListener("click", openCreate);
+      document.getElementById("menuCreateBot").addEventListener("click", openCreate);
+      document.getElementById("closeCreateModal").addEventListener("click", closeCreate);
+      document.getElementById("cancelCreateBtn").addEventListener("click", closeCreate);
+
+      document.getElementById("createBotForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("customBotName").value.trim();
+        const role = document.getElementById("customBotRole").value.trim();
+        const category = document.getElementById("customBotCategory").value;
+        const color = document.getElementById("customBotColor").value;
+        const icon = document.getElementById("customBotIcon").value;
+        const prompt = document.getElementById("customBotPrompt").value.trim();
+
+        const isVideo = category === "video";
+        const newBot = {
+          id: "custom_" + Date.now(),
+          name,
+          role,
+          category,
+          isVideoBot: isVideo,
+          videoSpecs: isVideo ? { engine: name, res: "4K • Custom AI Video", gradient: `linear-gradient(135deg, ${color}, #0f172a)` } : null,
+          avatarBg: color,
+          icon,
+          verified: true,
+          favorite: true,
+          unread: 0,
+          systemPrompt: prompt,
+          greeting: isVideo
+            ? `🎬 Hey! I'm ${name} (${role}). Send me a scene description and I'll generate your video preview!`
+            : `Hey! I'm ${name} (${role}). How can I help you today?`,
+          quickPrompts: isVideo
+            ? ["Cinematic mountain sunrise drone shot", "Futuristic neon city flythrough", "Slow-motion ocean wave crash"]
+            : ["Introduce yourself", "Give me your best tip", "Let's brainstorm together"]
+        };
+
+        state.bots.unshift(newBot);
+        state.chats[newBot.id] = [
+          {
+            id: "msg_" + Date.now(),
+            sender: "bot",
+            text: newBot.greeting,
+            time: formatTime(new Date()),
+            status: "read"
+          }
         ];
 
-        // App State (v3 key ensures ChatGPT + all 18 bots load immediately)
-        let bots = JSON.parse(localStorage.getItem('wa_ai_bots_v3')) || JSON.parse(JSON.stringify(DEFAULT_BOTS));
-        let activeBotId = bots[0].id;
-        let currentFilter = 'all';
-        let searchQuery = '';
-        let isRecording = false;
-        let recordingSeconds = 0;
-        let recordingInterval = null;
+        saveState();
+        updateBotCountUI();
+        renderBotList();
+        selectBot(newBot.id);
+        e.target.reset();
+        closeCreate();
+      });
 
-        // --- 3. DOM ELEMENTS ---
-        const sidebarEl = document.getElementById('sidebar');
-        const chatAreaEl = document.getElementById('chat-area');
-        const botListEl = document.getElementById('bot-list');
-        const searchInputEl = document.getElementById('search-input');
-        const clearSearchBtn = document.getElementById('clear-search');
-        const messagesContainerEl = document.getElementById('messages-container');
-        const messagesListEl = document.getElementById('messages-list');
-        const messageInputEl = document.getElementById('message-input');
-        const sendMicBtn = document.getElementById('send-mic-btn');
-        const sendMicIcon = document.getElementById('send-mic-icon');
-        const typingIndicatorEl = document.getElementById('typing-indicator');
-        const headerNameEl = document.getElementById('header-name');
-        const headerStatusEl = document.getElementById('header-status');
-        const headerAvatarEl = document.getElementById('header-avatar');
-        const quickPromptsEl = document.getElementById('quick-prompts');
-        const favBtnEl = document.getElementById('fav-btn');
+      // Bot Info Modal
+      const infoModal = document.getElementById("botInfoModal");
+      const openInfo = () => {
+        const bot = state.bots.find(b => b.id === state.activeBotId);
+        if (!bot) return;
+        document.getElementById("botInfoContent").innerHTML = `
+          <div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-3xl shadow-md" style="background: ${bot.avatarBg};">
+            ${renderBotAvatarInner(bot)}
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold flex items-center justify-center gap-1.5">
+              ${escapeHtml(bot.name)}
+              ${bot.verified ? '<i class="fa-solid fa-circle-check verified-badge text-sm"></i>' : ""}
+            </h3>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">${escapeHtml(bot.role)}</p>
+          </div>
+          <div class="w-full text-left p-3 rounded-lg text-xs leading-relaxed" style="background: var(--bg-sidebar-header); color: var(--text-secondary);">
+            <strong class="block mb-1" style="color: var(--text-primary);">System Persona:</strong>
+            ${escapeHtml(bot.systemPrompt)}
+          </div>
+        `;
+        infoModal.classList.add("open");
+      };
 
-        // --- 4. INITIALIZATION ---
-        function init() {
-            setupTheme();
-            populateEmojis();
-            renderBotList();
-            selectBot(activeBotId, false); // Select first bot without forcing mobile slide on initial load
-            setupEventListeners();
-        }
+      document.getElementById("botInfoBtn").addEventListener("click", openInfo);
+      document.getElementById("chatHeaderInfo").addEventListener("click", openInfo);
+      document.getElementById("menuBotDetails").addEventListener("click", openInfo);
+      document.getElementById("closeInfoModal").addEventListener("click", () => infoModal.classList.remove("open"));
 
-        function saveState() {
-            localStorage.setItem('wa_ai_bots_v3', JSON.stringify(bots));
-        }
+      // Clear & Export
+      document.getElementById("menuClearChat").addEventListener("click", () => {
+        const bot = state.bots.find(b => b.id === state.activeBotId);
+        if (!bot) return;
+        state.chats[bot.id] = [
+          {
+            id: "msg_" + Date.now(),
+            sender: "bot",
+            text: bot.greeting,
+            time: formatTime(new Date()),
+            status: "read"
+          }
+        ];
+        renderMessages(bot.id);
+        renderBotList();
+        saveState();
+      });
 
-        // --- 5. THEME TOGGLE ---
-        function setupTheme() {
-            const savedTheme = localStorage.getItem('wa_ai_theme') || 'dark';
-            const html = document.documentElement;
-            const icon = document.getElementById('theme-icon');
-            if (savedTheme === 'dark') {
-                html.classList.add('dark');
-                icon.className = 'fa-solid fa-sun text-lg text-amber-400';
-            } else {
-                html.classList.remove('dark');
-                icon.className = 'fa-solid fa-moon text-lg';
-            }
-        }
+      const exportActiveChat = () => {
+        const bot = state.bots.find(b => b.id === state.activeBotId);
+        if (!bot) return;
+        const msgs = state.chats[bot.id] || [];
+        const lines = [
+          `Behzad's AI tools - Chat Export with ${bot.name} (${bot.role})`,
+          "=".repeat(55),
+          ...msgs.map(m => `[${m.time}] ${m.sender === "user" ? "You" : bot.name}: ${m.text}`)
+        ];
+        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${bot.name.replace(/\s+/g, "_")}_chat.txt`;
+        a.click();
+      };
 
-        document.getElementById('theme-toggle').addEventListener('click', () => {
-            const html = document.documentElement;
-            const isDark = html.classList.toggle('dark');
-            localStorage.setItem('wa_ai_theme', isDark ? 'dark' : 'light');
-            const icon = document.getElementById('theme-icon');
-            icon.className = isDark ? 'fa-solid fa-sun text-lg text-amber-400' : 'fa-solid fa-moon text-lg';
+      document.getElementById("menuExportChat").addEventListener("click", exportActiveChat);
+      document.getElementById("menuExportAll").addEventListener("click", exportActiveChat);
+
+      document.getElementById("menuResetChats").addEventListener("click", () => {
+        localStorage.removeItem("behzad_ai_tools_v2");
+        resetDefaultState();
+        updateBotCountUI();
+        renderBotList();
+        if (state.bots.length > 0) selectBot(state.bots[0].id);
+      });
+    }
+
+    function renderEmojiPicker() {
+      emojiPickerEl.innerHTML = "";
+      EMOJIS.forEach(emoji => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "emoji-btn";
+        btn.textContent = emoji;
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          messageInputEl.value += emoji;
+          updateSendIcon();
+          messageInputEl.focus();
         });
-
-        // --- 6. RENDER SIDEBAR BOT LIST ---
-        function renderBotList() {
-            botListEl.innerHTML = '';
-
-            const filteredBots = bots.filter(bot => {
-                const matchesSearch = bot.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                      bot.tagline.toLowerCase().includes(searchQuery.toLowerCase());
-                if (!matchesSearch) return false;
-                if (currentFilter === 'unread') return bot.unread > 0;
-                if (currentFilter === 'bots') return bot.verified;
-                if (currentFilter === 'favorites') return bot.favorite;
-                if (currentFilter === 'productivity') return bot.category === 'productivity';
-                if (currentFilter === 'fun') return bot.category === 'fun';
-                return true;
-            });
-
-            if (filteredBots.length === 0) {
-                botListEl.innerHTML = `
-                    <div class="p-8 text-center text-sm text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">
-                        No bots found matching "${searchQuery || currentFilter}".
-                    </div>`;
-                return;
-            }
-
-            filteredBots.forEach(bot => {
-                const isActive = bot.id === activeBotId;
-                const lastMsg = bot.messages[bot.messages.length - 1];
-                const lastText = lastMsg ? (lastMsg.isVoice ? '🎤 Voice message' : lastMsg.text.replace(/\*/g, '')) : bot.tagline;
-                const lastTime = lastMsg ? lastMsg.time : '';
-
-                const item = document.createElement('div');
-                item.className = `flex items-center gap-3 px-3 py-3 cursor-pointer transition-colors ${
-                    isActive 
-                    ? 'bg-wa-lightActive dark:bg-wa-darkActive' 
-                    : 'hover:bg-wa-lightHover dark:hover:bg-wa-darkHover'
-                }`;
-                item.onclick = () => selectBot(bot.id, true);
-
-                item.innerHTML = `
-                    <div class="w-12 h-12 rounded-full bg-gradient-to-br ${bot.avatarBg} flex items-center justify-center text-white text-lg flex-shrink-0 shadow-xs relative">
-                        ${renderBotAvatarInner(bot, false)}
-                        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-wa-teal border-2 border-white dark:border-wa-darkSidebar"></span>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between mb-0.5">
-                            <div class="flex items-center gap-1 min-w-0">
-                                <span class="font-medium text-[15px] text-wa-lightTextPrimary dark:text-wa-darkTextPrimary truncate">${bot.name}</span>
-                                ${bot.verified ? '<i class="fa-solid fa-circle-check text-wa-teal text-[11px] flex-shrink-0"></i>' : ''}
-                            </div>
-                            <span class="text-[11px] ${bot.unread > 0 ? 'text-wa-teal font-semibold' : 'text-wa-lightTextSecondary dark:text-wa-darkTextSecondary'} flex-shrink-0 ml-2">
-                                ${lastTime}
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <p class="text-[13px] text-wa-lightTextSecondary dark:text-wa-darkTextSecondary truncate flex items-center gap-1">
-                                ${lastMsg && lastMsg.sender === 'user' ? '<i class="fa-solid fa-check-double text-wa-blueCheck text-[11px]"></i>' : ''}
-                                <span>${escapeHTML(lastText)}</span>
-                            </p>
-                            ${bot.unread > 0 ? `
-                                <span class="bg-wa-teal text-white text-[11px] font-bold px-1.5 min-w-[20px] h-5 rounded-full flex items-center justify-center flex-shrink-0">
-                                    ${bot.unread}
-                                </span>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-                botListEl.appendChild(item);
-            });
-        }
-
-        // --- 7. SELECT ACTIVE BOT & RENDER CHAT ---
-        function selectBot(botId, switchMobileView = true) {
-            activeBotId = botId;
-            const bot = bots.find(b => b.id === botId);
-            if (!bot) return;
-
-            // Mark unread as read
-            if (bot.unread > 0) {
-                bot.unread = 0;
-                saveState();
-            }
-
-            // Update Header
-            headerNameEl.textContent = bot.name;
-            headerStatusEl.textContent = 'online';
-            headerStatusEl.className = 'text-xs text-wa-lightTextSecondary dark:text-wa-darkTextSecondary truncate';
-            headerAvatarEl.className = `w-10 h-10 rounded-full bg-gradient-to-br ${bot.avatarBg} flex items-center justify-center text-white text-lg flex-shrink-0 shadow-sm cursor-pointer`;
-            headerAvatarEl.innerHTML = renderBotAvatarInner(bot, false);
-
-            // Update Favorite Star
-            favBtnEl.innerHTML = bot.favorite 
-                ? '<i class="fa-solid fa-star text-amber-400 text-base"></i>' 
-                : '<i class="fa-regular fa-star text-base"></i>';
-
-            // Update Quick Prompts
-            renderQuickPrompts(bot);
-
-            // Render Messages
-            renderMessages(bot);
-            renderBotList();
-
-            // Responsive mobile switch
-            if (switchMobileView && window.innerWidth < 768) {
-                sidebarEl.classList.add('hidden');
-                chatAreaEl.classList.remove('hidden');
-                chatAreaEl.classList.add('flex');
-            }
-        }
-
-        function renderQuickPrompts(bot) {
-            quickPromptsEl.innerHTML = '';
-            (bot.quickPrompts || []).forEach(prompt => {
-                const btn = document.createElement('button');
-                btn.className = 'px-3 py-1 rounded-full text-xs bg-white dark:bg-wa-darkInput text-wa-lightTextPrimary dark:text-wa-darkTextPrimary border border-wa-lightBorder dark:border-wa-darkBorder hover:border-wa-teal dark:hover:border-wa-teal whitespace-nowrap transition-colors shadow-2xs';
-                btn.textContent = prompt;
-                btn.onclick = () => {
-                    messageInputEl.value = prompt;
-                    updateSendMicButton();
-                    sendMessage();
-                };
-                quickPromptsEl.appendChild(btn);
-            });
-        }
-
-        function renderMessages(bot) {
-            messagesListEl.innerHTML = '';
-            bot.messages.forEach((msg, index) => {
-                const prevMsg = bot.messages[index - 1];
-                const isFirstInGroup = !prevMsg || prevMsg.sender !== msg.sender;
-                appendMessageElement(msg, isFirstInGroup);
-            });
-            scrollToBottom();
-        }
-
-        function appendMessageElement(msg, isFirstInGroup = true) {
-            const isUser = msg.sender === 'user';
-            const wrapper = document.createElement('div');
-            wrapper.className = `flex flex-col ${isUser ? 'items-end' : 'items-start'} ${isFirstInGroup ? 'mt-2' : 'mt-0.5'}`;
-
-            const bubbleBg = isUser 
-                ? 'bg-wa-lightOutBubble dark:bg-wa-darkOutBubble' 
-                : 'bg-wa-lightInBubble dark:bg-wa-darkInBubble';
-            
-            const tailClass = isFirstInGroup 
-                ? (isUser ? 'rounded-tr-none bubble-out-tail' : 'rounded-tl-none bubble-in-tail') 
-                : '';
-
-            let innerContent = '';
-            if (msg.isVoice) {
-                // Simulated WhatsApp Voice Note Bubble
-                const bars = Array.from({ length: 24 }, () => Math.floor(Math.random() * 14) + 4);
-                innerContent = `
-                    <div class="flex items-center gap-3 min-w-[210px] sm:min-w-[240px] py-1">
-                        <button onclick="playVoiceNote(this)" class="w-8 h-8 rounded-full bg-wa-teal text-white flex items-center justify-center flex-shrink-0 hover:bg-wa-tealDark transition-colors">
-                            <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                        </button>
-                        <div class="wave-bars flex items-center gap-[2px] h-6 flex-1">
-                            ${bars.map(h => `<span class="w-[3px] bg-wa-lightTextSecondary/60 dark:bg-wa-darkTextSecondary/70 rounded-full transition-all" style="height:${h}px"></span>`).join('')}
-                        </div>
-                        <span class="text-[11px] font-mono text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">${msg.duration || '0:04'}</span>
-                    </div>
-                `;
-            } else {
-                innerContent = `<div class="msg-content text-[14.2px] leading-[19px] text-wa-lightTextPrimary dark:text-wa-darkTextPrimary break-words whitespace-pre-wrap">${formatWhatsAppText(msg.text)}</div>`;
-            }
-
-            // Read receipt ticks for outgoing messages
-            const ticksHtml = isUser ? `
-                <i class="fa-solid fa-check-double text-[11px] ml-1 ${msg.status === 'read' ? 'text-wa-blueCheck' : 'text-wa-lightTextSecondary dark:text-wa-darkTextSecondary'}"></i>
-            ` : '';
-
-            wrapper.innerHTML = `
-                <div class="relative max-w-[85%] sm:max-w-[70%] md:max-w-[65%] ${bubbleBg} rounded-lg ${tailClass} px-3 pt-1.5 pb-1.5 shadow-xs">
-                    ${innerContent}
-                    <div class="flex items-center justify-end gap-0.5 -mt-0.5 ml-4 float-right select-none">
-                        <span class="text-[10.5px] text-wa-lightTextSecondary dark:text-wa-darkTextSecondary">${msg.time}</span>
-                        ${ticksHtml}
-                    </div>
-                </div>
-            `;
-
-            messagesListEl.appendChild(wrapper);
-        }
-
-        // --- 8. SENDING MESSAGES & AI REPLY FLOW ---
-        async function sendMessage(overrideText = null, extraProps = {}) {
-            const text = overrideText !== null ? overrideText : messageInputEl.value.trim();
-            if (!text && !extraProps.isVoice) return;
-
-            const bot = bots.find(b => b.id === activeBotId);
-            if (!bot) return;
-
-            const now = getCurrentTime();
-            const userMsg = {
-                id: Date.now(),
-                sender: 'user',
-                text: text,
-                time: now,
-                status: 'sent',
-                ...extraProps
-            };
-
-            const prevMsg = bot.messages[bot.messages.length - 1];
-            const isFirst = !prevMsg || prevMsg.sender !== 'user';
-
-            bot.messages.push(userMsg);
-            saveState();
-
-            if (overrideText === null) {
-                messageInputEl.value = '';
-                messageInputEl.style.height = 'auto';
-                updateSendMicButton();
-            }
-
-            appendMessageElement(userMsg, isFirst);
-            renderBotList();
-            scrollToBottom();
-
-            // Simulate realistic blue double-check "read" delay + typing indicator
-            setTimeout(() => {
-                userMsg.status = 'read';
-                saveState();
-                renderMessages(bot);
-
-                // Show typing indicator
-                headerStatusEl.textContent = 'typing...';
-                headerStatusEl.className = 'text-xs text-wa-teal font-medium truncate';
-                typingIndicatorEl.classList.remove('hidden');
-                scrollToBottom();
-            }, 450);
-
-            // Call Gemini API with recent context (last 12 messages)
-            const recentHistory = bot.messages.slice(-13, -1);
-            const promptForAI = extraProps.isVoice 
-                ? `[The user sent a voice note saying]: "${text}"` 
-                : text;
-
-            const aiReplyText = await callGeminiAPI(bot.systemPrompt, recentHistory, promptForAI);
-
-            // Hide typing indicator & display bot response
-            typingIndicatorEl.classList.add('hidden');
-            if (activeBotId === bot.id) {
-                headerStatusEl.textContent = 'online';
-                headerStatusEl.className = 'text-xs text-wa-lightTextSecondary dark:text-wa-darkTextSecondary truncate';
-            }
-
-            const botReplyMsg = {
-                id: Date.now() + 1,
-                sender: 'bot',
-                text: aiReplyText,
-                time: getCurrentTime(),
-                status: 'read'
-            };
-
-            const lastBeforeBot = bot.messages[bot.messages.length - 1];
-            const isFirstBot = !lastBeforeBot || lastBeforeBot.sender !== 'bot';
-            bot.messages.push(botReplyMsg);
-
-            if (activeBotId === bot.id) {
-                appendMessageElement(botReplyMsg, isFirstBot);
-                scrollToBottom();
-            } else {
-                bot.unread = (bot.unread || 0) + 1;
-            }
-
-            saveState();
-            renderBotList();
-        }
-
-        // --- 9. VOICE NOTE RECORDING SIMULATION ---
-        function handleSendOrMic() {
-            if (messageInputEl.value.trim().length > 0) {
-                sendMessage();
-            } else if (!isRecording) {
-                startVoiceRecording();
-            } else {
-                stopAndSendVoiceRecording();
-            }
-        }
-
-        function startVoiceRecording() {
-            isRecording = true;
-            recordingSeconds = 0;
-            document.getElementById('input-wrapper').classList.add('hidden');
-            document.getElementById('recording-bar').classList.remove('hidden');
-            document.getElementById('recording-timer').textContent = '0:00';
-            sendMicIcon.className = 'fa-solid fa-paper-plane text-base';
-
-            recordingInterval = setInterval(() => {
-                recordingSeconds++;
-                const mins = Math.floor(recordingSeconds / 60);
-                const secs = (recordingSeconds % 60).toString().padStart(2, '0');
-                document.getElementById('recording-timer').textContent = `${mins}:${secs}`;
-            }, 1000);
-        }
-
-        function cancelVoiceRecording() {
-            clearInterval(recordingInterval);
-            isRecording = false;
-            document.getElementById('recording-bar').classList.add('hidden');
-            document.getElementById('input-wrapper').classList.remove('hidden');
-            updateSendMicButton();
-        }
-
-        function stopAndSendVoiceRecording() {
-            const durationStr = document.getElementById('recording-timer').textContent;
-            cancelVoiceRecording();
-            const simulatedTranscripts = [
-                "Hey! Give me your best advice right now.",
-                "Can you help me brainstorm something cool today?",
-                "What's the most interesting thing you know?"
-            ];
-            const randomPrompt = simulatedTranscripts[Math.floor(Math.random() * simulatedTranscripts.length)];
-            sendMessage(randomPrompt, { isVoice: true, duration: durationStr === '0:00' ? '0:02' : durationStr });
-        }
-
-        function playVoiceNote(btn) {
-            const icon = btn.querySelector('i');
-            const waveContainer = btn.nextElementSibling;
-            if (icon.classList.contains('fa-play')) {
-                icon.className = 'fa-solid fa-pause text-xs';
-                waveContainer.classList.add('wave-playing');
-                setTimeout(() => {
-                    icon.className = 'fa-solid fa-play text-xs ml-0.5';
-                    waveContainer.classList.remove('wave-playing');
-                }, 3000);
-            } else {
-                icon.className = 'fa-solid fa-play text-xs ml-0.5';
-                waveContainer.classList.remove('wave-playing');
-            }
-        }
-
-        // --- 10. SIMULATED ATTACHMENTS & EMOJIS ---
-        function sendSimulatedAttachment(type) {
-            toggleAttachmentMenu();
-            if (type === 'image') {
-                sendMessage("📷 [Sent a photo of a scenic mountain workspace]");
-            } else if (type === 'document') {
-                sendMessage("📄 [Shared Document: Project_Ideas_2026.pdf]");
-            } else if (type === 'location') {
-                sendMessage("📍 [Shared Current Location: Kozhikode, Kerala]");
-            }
-        }
-
-        function populateEmojis() {
-            const emojis = ['😀','😂','🥰','😎','🤔','🙌','🔥','✨','❤️','👍','👏','🎉','🚀','💡','💻','☕','🍕','🌍','🎨','💪','🐾','🤖','⚡','🌟','🙏','😅','🥳','🤯'];
-            const grid = document.getElementById('emoji-grid');
-            emojis.forEach(emoji => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'p-1.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg transition-colors';
-                btn.textContent = emoji;
-                btn.onclick = () => {
-                    messageInputEl.value += emoji;
-                    updateSendMicButton();
-                    messageInputEl.focus();
-                };
-                grid.appendChild(btn);
-            });
-        }
-
-        function toggleEmojiPicker() {
-            document.getElementById('attachment-menu').classList.add('hidden');
-            document.getElementById('emoji-picker').classList.toggle('hidden');
-        }
-
-        function toggleAttachmentMenu() {
-            document.getElementById('emoji-picker').classList.add('hidden');
-            document.getElementById('attachment-menu').classList.toggle('hidden');
-        }
-
-        // --- 11. MODALS, FAVORITES & UTILITY ACTIONS ---
-        function toggleBotInfoModal() {
-            const modal = document.getElementById('bot-info-modal');
-            const bot = bots.find(b => b.id === activeBotId);
-            if (!bot) return;
-
-            document.getElementById('modal-bot-avatar').className = `w-20 h-20 rounded-full mx-auto bg-gradient-to-br ${bot.avatarBg} flex items-center justify-center text-white text-3xl font-bold shadow-md mb-3`;
-            document.getElementById('modal-bot-avatar').innerHTML = renderBotAvatarInner(bot, true);
-            document.getElementById('modal-bot-name').textContent = bot.name;
-            document.getElementById('modal-bot-tagline').textContent = bot.tagline;
-            document.getElementById('modal-bot-desc').textContent = bot.description;
-
-            modal.classList.toggle('hidden');
-        }
-
-        function createNewCustomBotModal() {
-            document.getElementById('custom-bot-modal').classList.remove('hidden');
-        }
-
-        function closeCustomBotModal() {
-            document.getElementById('custom-bot-modal').classList.add('hidden');
-        }
-
-        document.getElementById('custom-bot-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('new-bot-name').value.trim();
-            const tagline = document.getElementById('new-bot-tagline').value.trim();
-            const prompt = document.getElementById('new-bot-prompt').value.trim();
-
-            const newBot = {
-                id: 'custom-' + Date.now(),
-                name: name,
-                tagline: tagline,
-                category: 'productivity',
-                avatarIcon: 'fa-robot',
-                avatarBg: 'from-teal-500 to-emerald-600',
-                verified: true,
-                favorite: true,
-                unread: 0,
-                description: prompt,
-                systemPrompt: `You are ${name} (${tagline}). ${prompt}`,
-                quickPrompts: ['Introduce yourself!', 'How can you help me?', 'Give me a tip'],
-                messages: [
-                    { id: Date.now(), sender: 'bot', text: `Hello! I'm *${name}* — ${tagline}. Ready whenever you are! 👋`, time: getCurrentTime(), status: 'read' }
-                ]
-            };
-
-            bots.unshift(newBot);
-            saveState();
-            closeCustomBotModal();
-            e.target.reset();
-            selectBot(newBot.id, true);
-            showToast(`Created ${name}!`);
-        });
-
-        function exportCurrentChat() {
-            const bot = bots.find(b => b.id === activeBotId);
-            if (!bot) return;
-            const lines = bot.messages.map(m => `[${m.time}] ${m.sender === 'user' ? 'You' : bot.name}: ${m.text}`);
-            const blob = new Blob([`Behzad's AI tools Chat Export - ${bot.name}\n====================================\n\n` + lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Behzads_AI_Chat_${bot.name.replace(/\s+/g, '_')}.txt`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast(`Exported chat with ${bot.name}`);
-        }
-
-        function toggleFavoriteCurrentBot() {
-            const bot = bots.find(b => b.id === activeBotId);
-            if (!bot) return;
-            bot.favorite = !bot.favorite;
-            saveState();
-            favBtnEl.innerHTML = bot.favorite 
-                ? '<i class="fa-solid fa-star text-amber-400 text-base"></i>' 
-                : '<i class="fa-regular fa-star text-base"></i>';
-            renderBotList();
-            showToast(bot.favorite ? `Added ${bot.name} to Favorites` : `Removed ${bot.name} from Favorites`);
-        }
-
-        function clearCurrentChat() {
-            const bot = bots.find(b => b.id === activeBotId);
-            if (!bot) return;
-            const firstGreeting = bot.messages[0] || {
-                id: Date.now(),
-                sender: 'bot',
-                text: `Chat cleared! How can *${bot.name}* help you now?`,
-                time: getCurrentTime(),
-                status: 'read'
-            };
-            bot.messages = [{ ...firstGreeting, time: getCurrentTime() }];
-            saveState();
-            renderMessages(bot);
-            renderBotList();
-            showToast(`Cleared chat with ${bot.name}`);
-        }
-
-        function resetAllChats() {
-            localStorage.removeItem('wa_ai_bots_v3');
-            bots = JSON.parse(JSON.stringify(DEFAULT_BOTS));
-            currentFilter = 'all';
-            searchQuery = '';
-            searchInputEl.value = '';
-            clearSearchBtn.classList.add('hidden');
-            updateFilterPillsUI();
-            saveState();
-            renderBotList();
-            selectBot(bots[0].id, false);
-            showToast('All 19 AI bots & chats reset to default!');
-        }
-
-        // --- 12. EVENT LISTENERS & HELPERS ---
-        function setupEventListeners() {
-            // Search input filtering
-            searchInputEl.addEventListener('input', (e) => {
-                searchQuery = e.target.value;
-                clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
-                renderBotList();
-            });
-
-            clearSearchBtn.addEventListener('click', () => {
-                searchQuery = '';
-                searchInputEl.value = '';
-                clearSearchBtn.classList.add('hidden');
-                renderBotList();
-            });
-
-            // Filter pills
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    currentFilter = btn.dataset.filter;
-                    updateFilterPillsUI();
-                    renderBotList();
-                });
-            });
-
-            // Auto-expanding textarea & Enter-to-send
-            messageInputEl.addEventListener('input', () => {
-                messageInputEl.style.height = 'auto';
-                messageInputEl.style.height = Math.min(messageInputEl.scrollHeight, 112) + 'px';
-                updateSendMicButton();
-            });
-
-            messageInputEl.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    if (messageInputEl.value.trim().length > 0) {
-                        sendMessage();
-                    }
-                }
-            });
-
-            // Mobile back button
-            const mobileBackBtn = document.getElementById('mobile-back-btn');
-            if (mobileBackBtn) {
-                mobileBackBtn.addEventListener('click', () => {
-                    chatAreaEl.classList.add('hidden');
-                    chatAreaEl.classList.remove('flex');
-                    sidebarEl.classList.remove('hidden');
-                });
-            }
-
-            // Close popovers when clicking outside
-            document.addEventListener('click', (e) => {
-                const emojiPicker = document.getElementById('emoji-picker');
-                const emojiBtn = document.getElementById('emoji-btn');
-                const attachMenu = document.getElementById('attachment-menu');
-                const attachBtn = document.getElementById('attach-btn');
-
-                if (emojiPicker && !emojiPicker.contains(e.target) && !emojiBtn.contains(e.target)) {
-                    emojiPicker.classList.add('hidden');
-                }
-                if (attachMenu && !attachMenu.contains(e.target) && !attachBtn.contains(e.target)) {
-                    attachMenu.classList.add('hidden');
-                }
-            });
-        }
-
-        function updateFilterPillsUI() {
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                const isSelected = btn.dataset.filter === currentFilter;
-                if (isSelected) {
-                    btn.className = 'filter-pill active px-3 py-1 rounded-full text-xs font-medium bg-[#e7fce3] dark:bg-[#0a332c] text-wa-tealDark dark:text-wa-teal transition-colors whitespace-nowrap';
-                } else {
-                    btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium bg-wa-lightHeader dark:bg-wa-darkHeader text-wa-lightTextSecondary dark:text-wa-darkTextSecondary hover:bg-black/5 dark:hover:bg-white/5 transition-colors whitespace-nowrap';
-                }
-            });
-        }
-
-        function updateSendMicButton() {
-            const hasText = messageInputEl.value.trim().length > 0;
-            if (hasText || isRecording) {
-                sendMicIcon.className = 'fa-solid fa-paper-plane text-base';
-                sendMicBtn.title = 'Send Message';
-            } else {
-                sendMicIcon.className = 'fa-solid fa-microphone text-lg';
-                sendMicBtn.title = 'Voice Message';
-            }
-        }
-
-        function getCurrentTime() {
-            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        }
-
-        function scrollToBottom() {
-            requestAnimationFrame(() => {
-                messagesContainerEl.scrollTop = messagesContainerEl.scrollHeight;
-            });
-        }
-
-        function escapeHTML(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        function formatWhatsAppText(text) {
-            let safe = escapeHTML(text);
-            // Inline code `code`
-            safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
-            // Bold *text*
-            safe = safe.replace(/\*([^*]+)\*/g, '<strong>$1</strong>');
-            // Italic _text_
-            safe = safe.replace(/_([^_]+)_/g, '<em>$1</em>');
-            return safe;
-        }
-
-        let toastTimeout = null;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            if (!toast) return;
-            toast.textContent = message;
-            toast.classList.remove('opacity-0');
-            toast.classList.add('opacity-100');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0');
-            }, 2600);
-        }
-
-        // Validate saved bots array and start the app immediately
-        if (!Array.isArray(bots) || bots.length === 0) {
-            bots = JSON.parse(JSON.stringify(DEFAULT_BOTS));
-            activeBotId = bots[0].id;
-            saveState();
-        }
-        init();
-    </script>
+        emojiPickerEl.appendChild(btn);
+      });
+    }
+
+    function updateSendIcon() {
+      const hasText = messageInputEl.value.trim().length > 0;
+      sendOrMicIconEl.className = hasText ? "fa-solid fa-paper-plane text-emerald-600" : "fa-solid fa-microphone";
+    }
+
+    function scrollToBottom() {
+      messagesContainerEl.scrollTop = messagesContainerEl.scrollHeight;
+    }
+
+    function formatTime(date) {
+      return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function formatMessageText(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/```([\s\S]*?)```/g, "<pre><code>$1</code></pre>");
+      safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+      safe = safe.replace(/\*([^*]+)\*/g, "<strong>$1</strong>");
+      return safe;
+    }
+
+    init();
+  </script>
 </body>
 </html>
